@@ -1,11 +1,13 @@
 @preconcurrency import AVFoundation
+import CoreImage
 import SwiftUI
 
 /// Kamera-Monitor: das Livebild der iPhone-Kamera erscheint in der Brille.
+/// Eine Session bedient nur eine Vorschau-Ebene zuverlässig. Deshalb werden die Bilder über
+/// einen Video-Output gelesen und an beliebig viele Ansichten verteilt (iPhone-Vorschau, Brille, SBS).
 @MainActor
 @Observable
 final class CameraModel {
-    let session = AVCaptureSession()
     private(set) var running = false
     private(set) var errorText: String?
     var useFrontCamera = false { didSet { if running { configure() } } }
@@ -13,11 +15,16 @@ final class CameraModel {
     private(set) var maxZoom: Double = 5
     var mirrored = false
     var showGrid = false
-    /// Drehung des Bildes in Grad (0 = Querformat, iPhone links gedreht).
-    var rotation: Double = 0
+    /// Drehung des Bildes in Grad (0 = Querformat).
+    var rotation: Double = 0 { didSet { applyRotation() } }
 
+    let frames = FrameBroadcaster()
+    private let session = AVCaptureSession()
+    private let output = AVCaptureVideoDataOutput()
     private let queue = DispatchQueue(label: "camera.session")
+    private let frameQueue = DispatchQueue(label: "camera.frames", qos: .userInteractive)
     private var device: AVCaptureDevice?
+    private var outputAdded = false
 
     func start() {
         Task {
@@ -46,17 +53,38 @@ final class CameraModel {
         self.device = device
         maxZoom = min(Double(device.maxAvailableVideoZoomFactor), 10)
         zoom = min(zoom, maxZoom)
-        let session = session
+
+        if !outputAdded {
+            output.alwaysDiscardsLateVideoFrames = true
+            output.videoSettings = [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA]
+            output.setSampleBufferDelegate(frames, queue: frameQueue)
+        }
+        let session = session, output = output, addOutput = !outputAdded
+        let angle = CGFloat(rotation)
+        outputAdded = true
         queue.async {
             session.beginConfiguration()
-            session.sessionPreset = .high
+            session.sessionPreset = .hd1920x1080
             session.inputs.forEach { session.removeInput($0) }
             if session.canAddInput(input) { session.addInput(input) }
+            if addOutput, session.canAddOutput(output) { session.addOutput(output) }
+            if let connection = output.connection(with: .video), connection.isVideoRotationAngleSupported(angle) {
+                connection.videoRotationAngle = angle
+            }
             session.commitConfiguration()
             if !session.isRunning { session.startRunning() }
         }
         running = true
         applyZoom()
+    }
+
+    private func applyRotation() {
+        let output = output, angle = CGFloat(rotation)
+        queue.async {
+            if let connection = output.connection(with: .video), connection.isVideoRotationAngleSupported(angle) {
+                connection.videoRotationAngle = angle
+            }
+        }
     }
 
     private func applyZoom() {
@@ -66,6 +94,29 @@ final class CameraModel {
             guard (try? device.lockForConfiguration()) != nil else { return }
             device.videoZoomFactor = factor
             device.unlockForConfiguration()
+        }
+    }
+}
+
+/// Nimmt Kamerabilder entgegen und setzt sie als Inhalt aller angemeldeten Ebenen.
+final class FrameBroadcaster: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, @unchecked Sendable {
+    private let context = CIContext()
+    private let lock = NSLock()
+    private let layers = NSHashTable<CALayer>.weakObjects()
+
+    func add(_ layer: CALayer) { lock.withLock { layers.add(layer) } }
+
+    func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer, from connection: AVCaptureConnection) {
+        guard let buffer = sampleBuffer.imageBuffer else { return }
+        let image = CIImage(cvPixelBuffer: buffer)
+        guard let cgImage = context.createCGImage(image, from: image.extent) else { return }
+        let targets = lock.withLock { layers.allObjects }
+        guard !targets.isEmpty else { return }
+        DispatchQueue.main.async {
+            CATransaction.begin()
+            CATransaction.setDisableActions(true)
+            targets.forEach { $0.contents = cgImage }
+            CATransaction.commit()
         }
     }
 }
@@ -104,7 +155,7 @@ struct CameraGlasses: View {
 
     var body: some View {
         ZStack {
-            CameraPreview(session: model.session, rotation: model.rotation)
+            CameraFrameView(frames: model.frames)
                 .scaleEffect(x: model.mirrored ? -1 : 1)
             if model.showGrid {
                 GridOverlay().stroke(.white.opacity(0.35), lineWidth: 2)
@@ -130,27 +181,17 @@ private struct GridOverlay: Shape {
     }
 }
 
-struct CameraPreview: UIViewRepresentable {
-    let session: AVCaptureSession
-    let rotation: Double
+/// Zeigt die verteilten Kamerabilder an.
+struct CameraFrameView: UIViewRepresentable {
+    let frames: FrameBroadcaster
 
-    func makeUIView(context: Context) -> PreviewView {
-        let view = PreviewView()
-        view.previewLayer.session = session
-        view.previewLayer.videoGravity = .resizeAspect
+    func makeUIView(context: Context) -> UIView {
+        let view = UIView()
         view.backgroundColor = .black
+        view.layer.contentsGravity = .resizeAspect
+        frames.add(view.layer)
         return view
     }
 
-    func updateUIView(_ view: PreviewView, context: Context) {
-        if let connection = view.previewLayer.connection,
-           connection.isVideoRotationAngleSupported(CGFloat(rotation)) {
-            connection.videoRotationAngle = CGFloat(rotation)
-        }
-    }
-
-    final class PreviewView: UIView {
-        override static var layerClass: AnyClass { AVCaptureVideoPreviewLayer.self }
-        var previewLayer: AVCaptureVideoPreviewLayer { layer as! AVCaptureVideoPreviewLayer }
-    }
+    func updateUIView(_ view: UIView, context: Context) {}
 }
