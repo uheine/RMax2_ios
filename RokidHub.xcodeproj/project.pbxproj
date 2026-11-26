@@ -17,6 +17,7 @@
 		5A98A838190F0119A5878620 /* RokidHubApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01947AFDF280305D1AF52A8A /* RokidHubApp.swift */; };
 		5FFF634CA8FB3DE1C3DE5D6E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 790182D319B86FC660007AB2 /* Assets.xcassets */; };
 		7944F6AA6827FEEAFDFF2C8E /* PlayerViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B8F35D317EA096AB353039 /* PlayerViews.swift */; };
+		7F1F80212C919CFD83A19408 /* GlassesRegistration.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD223A909B8BA2FE27344E26 /* GlassesRegistration.swift */; };
 		86FEA52E310169463C717201 /* AudioSessionControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F53197EDF5E3C0CA8C697CB /* AudioSessionControl.swift */; };
 		8D2D9236FB4D1FC291741953 /* Hub.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1247F31531B8306BCE41F7C7 /* Hub.swift */; };
 		94B752887CA1A1F4D47132AB /* SpatialConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4992D932CAB6FB5173F73368 /* SpatialConverter.swift */; };
@@ -40,6 +41,7 @@
 		A0315B1481AAE15B01B842A1 /* PlayerModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerModel.swift; sourceTree = "<group>"; };
 		ABB053DD3684A086D13BC2B0 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		CD81EBA326FE95632F38BBCD /* NavigationModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationModel.swift; sourceTree = "<group>"; };
+		DD223A909B8BA2FE27344E26 /* GlassesRegistration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassesRegistration.swift; sourceTree = "<group>"; };
 		DEEBDCDA2C47BE26B8830505 /* NavigationViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationViews.swift; sourceTree = "<group>"; };
 		E23AE8AE1F5D0CE2DB053F66 /* GlassesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassesView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -87,6 +89,7 @@
 			children = (
 				1F53197EDF5E3C0CA8C697CB /* AudioSessionControl.swift */,
 				ABB053DD3684A086D13BC2B0 /* ContentView.swift */,
+				DD223A909B8BA2FE27344E26 /* GlassesRegistration.swift */,
 				1247F31531B8306BCE41F7C7 /* Hub.swift */,
 				01947AFDF280305D1AF52A8A /* RokidHubApp.swift */,
 			);
@@ -224,6 +227,7 @@
 				D8294F65D1A1812F8C716E19 /* CaptionsModel.swift in Sources */,
 				C9F357033D239F120A0BF188 /* CaptionsViews.swift in Sources */,
 				4F07CE5D2C5444E9C391CCB6 /* ContentView.swift in Sources */,
+				7F1F80212C919CFD83A19408 /* GlassesRegistration.swift in Sources */,
 				54F85653B655EC73DF7E7D66 /* GlassesView.swift in Sources */,
 				8D2D9236FB4D1FC291741953 /* Hub.swift in Sources */,
 				06DE9B79AA3F9A2DBC627CA2 /* NavigationModel.swift in Sources */,

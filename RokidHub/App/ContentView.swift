@@ -23,6 +23,7 @@ struct ContentView: View {
                 ModuleScreen { NavigationControls() }
             }
         }
+        .background(GlassesRegistration().frame(width: 0, height: 0))
         // Übersetzung hängt an der Wurzel, damit sie beim Tab-Wechsel nicht abbricht.
         .translationTask(hub.captions.translationConfig) { session in
             await hub.captions.runTranslation(with: session)

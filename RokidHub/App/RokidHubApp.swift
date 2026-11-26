@@ -38,8 +38,8 @@ final class GlassesSceneDelegate: UIResponder, UIWindowSceneDelegate {
         let host = UIHostingController(rootView: GlassesView().environment(Hub.shared))
         host.view.backgroundColor = .black
         window.rootViewController = host
-        window.isHidden = false
         self.window = window
+        window.makeKeyAndVisible()
         MainActor.assumeIsolated { Hub.shared.glassesConnected = true }
     }
 
