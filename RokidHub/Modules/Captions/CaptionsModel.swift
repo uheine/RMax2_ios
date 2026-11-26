@@ -50,9 +50,7 @@ final class CaptionsModel {
         }
         self.recognizer = recognizer
         do {
-            let session = AVAudioSession.sharedInstance()
-            try session.setCategory(.record, mode: .measurement, options: .duckOthers)
-            try session.setActive(true, options: .notifyOthersOnDeactivation)
+            try await AudioSessionControl.activate(.record, mode: .measurement, options: .duckOthers)
             let input = engine.inputNode
             input.removeTap(onBus: 0)
             let box = box
@@ -80,7 +78,7 @@ final class CaptionsModel {
         engine.stop()
         engine.inputNode.removeTap(onBus: 0)
         commit(partial)
-        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        AudioSessionControl.deactivate()
     }
 
     private func restart() {

@@ -95,10 +95,12 @@ final class PlayerModel {
 
     func play() {
         guard player.currentItem != nil else { return }
-        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback)
-        try? AVAudioSession.sharedInstance().setActive(true)
-        player.play()
         isPlaying = true
+        Task {
+            try? await AudioSessionControl.activate(.playback, mode: .moviePlayback)
+            guard isPlaying else { return }
+            player.play()
+        }
     }
 
     func pause() {

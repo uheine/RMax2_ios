@@ -17,6 +17,7 @@
 		5A98A838190F0119A5878620 /* RokidHubApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01947AFDF280305D1AF52A8A /* RokidHubApp.swift */; };
 		5FFF634CA8FB3DE1C3DE5D6E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 790182D319B86FC660007AB2 /* Assets.xcassets */; };
 		7944F6AA6827FEEAFDFF2C8E /* PlayerViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B8F35D317EA096AB353039 /* PlayerViews.swift */; };
+		86FEA52E310169463C717201 /* AudioSessionControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F53197EDF5E3C0CA8C697CB /* AudioSessionControl.swift */; };
 		8D2D9236FB4D1FC291741953 /* Hub.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1247F31531B8306BCE41F7C7 /* Hub.swift */; };
 		94B752887CA1A1F4D47132AB /* SpatialConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4992D932CAB6FB5173F73368 /* SpatialConverter.swift */; };
 		C9F357033D239F120A0BF188 /* CaptionsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E2F291585C7F5A9C366DB26 /* CaptionsViews.swift */; };
@@ -27,6 +28,7 @@
 		01947AFDF280305D1AF52A8A /* RokidHubApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RokidHubApp.swift; sourceTree = "<group>"; };
 		01B8F35D317EA096AB353039 /* PlayerViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerViews.swift; sourceTree = "<group>"; };
 		1247F31531B8306BCE41F7C7 /* Hub.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Hub.swift; sourceTree = "<group>"; };
+		1F53197EDF5E3C0CA8C697CB /* AudioSessionControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSessionControl.swift; sourceTree = "<group>"; };
 		2DCB24CA12DF2A70DC3FBDEE /* Prompter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Prompter.swift; sourceTree = "<group>"; };
 		33F81447642C58B10DA58D33 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		44903AD6C31EAEAB56137A8B /* Camera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Camera.swift; sourceTree = "<group>"; };
@@ -83,6 +85,7 @@
 		A6D87B7B2FB314B3AE1059B9 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				1F53197EDF5E3C0CA8C697CB /* AudioSessionControl.swift */,
 				ABB053DD3684A086D13BC2B0 /* ContentView.swift */,
 				1247F31531B8306BCE41F7C7 /* Hub.swift */,
 				01947AFDF280305D1AF52A8A /* RokidHubApp.swift */,
@@ -216,6 +219,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				86FEA52E310169463C717201 /* AudioSessionControl.swift in Sources */,
 				37C0C9A61C3B5F8233CCB998 /* Camera.swift in Sources */,
 				D8294F65D1A1812F8C716E19 /* CaptionsModel.swift in Sources */,
 				C9F357033D239F120A0BF188 /* CaptionsViews.swift in Sources */,
