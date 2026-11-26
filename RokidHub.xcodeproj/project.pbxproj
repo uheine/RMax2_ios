@@ -15,6 +15,7 @@
 		54F92A2CC43EE344B0BFDD02 /* NavigationViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEEBDCDA2C47BE26B8830505 /* NavigationViews.swift */; };
 		57B2A51D8269DFBDD9B7E897 /* PlayerModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0315B1481AAE15B01B842A1 /* PlayerModel.swift */; };
 		5A98A838190F0119A5878620 /* RokidHubApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01947AFDF280305D1AF52A8A /* RokidHubApp.swift */; };
+		5FFF634CA8FB3DE1C3DE5D6E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 790182D319B86FC660007AB2 /* Assets.xcassets */; };
 		7944F6AA6827FEEAFDFF2C8E /* PlayerViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B8F35D317EA096AB353039 /* PlayerViews.swift */; };
 		8D2D9236FB4D1FC291741953 /* Hub.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1247F31531B8306BCE41F7C7 /* Hub.swift */; };
 		94B752887CA1A1F4D47132AB /* SpatialConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4992D932CAB6FB5173F73368 /* SpatialConverter.swift */; };
@@ -32,6 +33,7 @@
 		4992D932CAB6FB5173F73368 /* SpatialConverter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpatialConverter.swift; sourceTree = "<group>"; };
 		661318A5F902678493E29E89 /* RokidHub.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RokidHub.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		75878076993F2ED77430C5EB /* CaptionsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptionsModel.swift; sourceTree = "<group>"; };
+		790182D319B86FC660007AB2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		7E2F291585C7F5A9C366DB26 /* CaptionsViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptionsViews.swift; sourceTree = "<group>"; };
 		A0315B1481AAE15B01B842A1 /* PlayerModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerModel.swift; sourceTree = "<group>"; };
 		ABB053DD3684A086D13BC2B0 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -126,6 +128,7 @@
 		D6B89EA71C7D00ADFABF02CF /* RokidHub */ = {
 			isa = PBXGroup;
 			children = (
+				790182D319B86FC660007AB2 /* Assets.xcassets */,
 				33F81447642C58B10DA58D33 /* Info.plist */,
 				A6D87B7B2FB314B3AE1059B9 /* App */,
 				A3F98365A70FE51F9E5392FB /* Glasses */,
@@ -150,6 +153,7 @@
 			buildConfigurationList = A27C86848B9015614951CA98 /* Build configuration list for PBXNativeTarget "RokidHub" */;
 			buildPhases = (
 				02F25F93BA13FEC869EE9F9E /* Sources */,
+				55DB1D56F5202821327B239A /* Resources */,
 			);
 			buildRules = (
 			);
@@ -195,6 +199,17 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		55DB1D56F5202821327B239A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5FFF634CA8FB3DE1C3DE5D6E /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		02F25F93BA13FEC869EE9F9E /* Sources */ = {
