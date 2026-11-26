@@ -1,4 +1,4 @@
-import AVFoundation
+@preconcurrency import AVFoundation
 import CoreImage
 import VideoToolbox
 
@@ -36,11 +36,11 @@ final class SpatialConverter: @unchecked Sendable {
 
         try? FileManager.default.removeItem(at: output)
         let reader = try AVAssetReader(asset: asset)
-        let writer = try AVAssetWriter(outputURL: output, fileType: .mov)
+        nonisolated(unsafe) let writer = try AVAssetWriter(outputURL: output, fileType: .mov)
         self.reader = reader
         self.writer = writer
 
-        let videoOut = AVAssetReaderTrackOutput(track: videoTrack, outputSettings: [
+        nonisolated(unsafe) let videoOut = AVAssetReaderTrackOutput(track: videoTrack, outputSettings: [
             AVVideoDecompressionPropertiesKey: [
                 kVTDecompressionPropertyKey_RequestedMVHEVCVideoLayerIDs as String: [0, 1],
             ],
@@ -48,7 +48,7 @@ final class SpatialConverter: @unchecked Sendable {
         reader.add(videoOut)
 
         let width = Int(size.width) * 2, height = Int(size.height)
-        let videoIn = AVAssetWriterInput(mediaType: .video, outputSettings: [
+        nonisolated(unsafe) let videoIn = AVAssetWriterInput(mediaType: .video, outputSettings: [
             AVVideoCodecKey: AVVideoCodecType.hevc,
             AVVideoWidthKey: width,
             AVVideoHeightKey: height,
@@ -56,7 +56,7 @@ final class SpatialConverter: @unchecked Sendable {
         ])
         videoIn.transform = transform
         videoIn.expectsMediaDataInRealTime = false
-        let adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: videoIn, sourcePixelBufferAttributes: [
+        nonisolated(unsafe) let adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: videoIn, sourcePixelBufferAttributes: [
             kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA,
             kCVPixelBufferWidthKey as String: width,
             kCVPixelBufferHeightKey as String: height,
@@ -102,7 +102,9 @@ final class SpatialConverter: @unchecked Sendable {
                         }
                     }
                 }
-                if let audioIn, let audioOut {
+                if let input = audioIn, let output = audioOut {
+                    // Zugriff nur seriell auf `queue`.
+                    nonisolated(unsafe) let audioIn = input, audioOut = output
                     group.enter()
                     audioIn.requestMediaDataWhenReady(on: queue) {
                         while audioIn.isReadyForMoreMediaData {
@@ -115,7 +117,7 @@ final class SpatialConverter: @unchecked Sendable {
                         }
                     }
                 }
-                group.notify(queue: queue) { [self] in
+                group.notify(queue: queue) {
                     if let error = state.error {
                         reader.cancelReading()
                         writer.cancelWriting()
