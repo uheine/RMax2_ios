@@ -24,7 +24,11 @@ targets:
       properties:
         CFBundleDisplayName: RokidHub
         UILaunchScreen: {}
-        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
         NSMicrophoneUsageDescription: "Für Live-Untertitel hört RokidHub über das Mikrofon mit."
         NSSpeechRecognitionUsageDescription: "Gesprochenes wird auf dem Gerät in Text umgewandelt und in der Brille angezeigt."
         NSCameraUsageDescription: "Das Kamerabild wird live in der Rokid-Brille angezeigt."
