@@ -1,0 +1,42 @@
+name: RokidHub
+options:
+  bundleIdPrefix: com.uheine
+  xcodeVersion: "27.2"
+  deploymentTarget:
+    iOS: "26.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: RA75678CL9
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    STRING_CATALOG_GENERATE_SYMBOLS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+targets:
+  RokidHub:
+    type: application
+    platform: iOS
+    sources: [RokidHub]
+    info:
+      path: RokidHub/Info.plist
+      properties:
+        CFBundleDisplayName: RokidHub
+        UILaunchScreen: {}
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSMicrophoneUsageDescription: "Für Live-Untertitel hört RokidHub über das Mikrofon mit."
+        NSSpeechRecognitionUsageDescription: "Gesprochenes wird auf dem Gerät in Text umgewandelt und in der Brille angezeigt."
+        NSCameraUsageDescription: "Das Kamerabild wird live in der Rokid-Brille angezeigt."
+        NSLocationWhenInUseUsageDescription: "Für Abbiegehinweise in der Brille braucht RokidHub deinen Standort."
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleExternalDisplayNonInteractive:
+              - UISceneConfigurationName: Glasses
+                UISceneDelegateClassName: "$(PRODUCT_MODULE_NAME).GlassesSceneDelegate"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.uheine.RokidHub
+        GENERATE_INFOPLIST_FILE: NO
