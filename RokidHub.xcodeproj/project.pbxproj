@@ -7,8 +7,18 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		001B7F41A0C8DB172E8EE454 /* SpeechListener.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADF591933932A4A7180BC963 /* SpeechListener.swift */; };
+		017504AAAC70974A6E4B3DC6 /* Browser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 679BA4D15B2A2F99B7965A96 /* Browser.swift */; };
 		06DE9B79AA3F9A2DBC627CA2 /* NavigationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD81EBA326FE95632F38BBCD /* NavigationModel.swift */; };
-		37C0C9A61C3B5F8233CCB998 /* Camera.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44903AD6C31EAEAB56137A8B /* Camera.swift */; };
+		0A64AA982C309D7F9194C171 /* RokidHubWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 9A1EF3AB86D2D5530E5AFFE8 /* RokidHubWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		0FD25CF78A79B598E5B6BB5F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D75C9ECDF90BE22337FEC4F1 /* Assets.xcassets */; };
+		163787485ED89C63E3CEC599 /* CameraModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A62169728D8102A58A263FC /* CameraModel.swift */; };
+		1B552151E139E7EA58E5453C /* Speaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 977B366889EC4047E395977D /* Speaker.swift */; };
+		28B5AF779781C8EE786A2E77 /* VolumeButtons.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDF416015228E16F2C023CB7 /* VolumeButtons.swift */; };
+		2D49EDCBC119D83BE915A978 /* WatchBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = C32B0A264ABC5A9C1FE03888 /* WatchBridge.swift */; };
+		3525175AD8F7DE8125C05C07 /* WatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B41E2B32E7B9D8137DFCBEE2 /* WatchApp.swift */; };
+		355B1A764AA0AB8A78BFC662 /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5BBF2BD76789595C8EA016D /* Intents.swift */; };
+		42704FDCF0E1CA99F8E67CF5 /* CameraViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0843BEE83515308B8FCF2CCF /* CameraViews.swift */; };
 		4781B50C31B5804C28004A92 /* Prompter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DCB24CA12DF2A70DC3FBDEE /* Prompter.swift */; };
 		4F07CE5D2C5444E9C391CCB6 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABB053DD3684A086D13BC2B0 /* ContentView.swift */; };
 		54F85653B655EC73DF7E7D66 /* GlassesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E23AE8AE1F5D0CE2DB053F66 /* GlassesView.swift */; };
@@ -18,35 +28,116 @@
 		5FFF634CA8FB3DE1C3DE5D6E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 790182D319B86FC660007AB2 /* Assets.xcassets */; };
 		7944F6AA6827FEEAFDFF2C8E /* PlayerViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B8F35D317EA096AB353039 /* PlayerViews.swift */; };
 		7F1F80212C919CFD83A19408 /* GlassesRegistration.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD223A909B8BA2FE27344E26 /* GlassesRegistration.swift */; };
+		8543B5EBC3B8F57651EA59FB /* RemoteCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = A77D83E2B9C8C54E3AEDE6F2 /* RemoteCommands.swift */; };
 		86FEA52E310169463C717201 /* AudioSessionControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F53197EDF5E3C0CA8C697CB /* AudioSessionControl.swift */; };
+		8CCBB7CEE134C6FBD8F52C80 /* Checklist.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00704D53285540211386505C /* Checklist.swift */; };
 		8D2D9236FB4D1FC291741953 /* Hub.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1247F31531B8306BCE41F7C7 /* Hub.swift */; };
 		94B752887CA1A1F4D47132AB /* SpatialConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4992D932CAB6FB5173F73368 /* SpatialConverter.swift */; };
+		A36ECC18206D86F8DFA224C9 /* Assistant.swift in Sources */ = {isa = PBXBuildFile; fileRef = C824FB34BB0465B6056EC454 /* Assistant.swift */; };
+		BFB9FC7D96F8A2F6A1F753F1 /* FrameBroadcaster.swift in Sources */ = {isa = PBXBuildFile; fileRef = 235F8B8F8A0A96D8C099E239 /* FrameBroadcaster.swift */; };
 		C9F357033D239F120A0BF188 /* CaptionsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E2F291585C7F5A9C366DB26 /* CaptionsViews.swift */; };
 		D8294F65D1A1812F8C716E19 /* CaptionsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75878076993F2ED77430C5EB /* CaptionsModel.swift */; };
+		E8C6838E178263C7D4675D58 /* Dashboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88ECF1759471E88244298638 /* Dashboard.swift */; };
+		EA0FF7570A41E8A55D8128C5 /* Stored.swift in Sources */ = {isa = PBXBuildFile; fileRef = C94F6C6BF2E01A447A01E3A0 /* Stored.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		31264F3E1E0E3EAC91764057 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A8DB0CB102069C48E2115639 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2EC83BC6FD3B55B09D355C28;
+			remoteInfo = RokidHubWatch;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		D26F1B8F5BA320D1A58205D0 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				0A64AA982C309D7F9194C171 /* RokidHubWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		00704D53285540211386505C /* Checklist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Checklist.swift; sourceTree = "<group>"; };
 		01947AFDF280305D1AF52A8A /* RokidHubApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RokidHubApp.swift; sourceTree = "<group>"; };
 		01B8F35D317EA096AB353039 /* PlayerViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerViews.swift; sourceTree = "<group>"; };
+		0843BEE83515308B8FCF2CCF /* CameraViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraViews.swift; sourceTree = "<group>"; };
 		1247F31531B8306BCE41F7C7 /* Hub.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Hub.swift; sourceTree = "<group>"; };
 		1F53197EDF5E3C0CA8C697CB /* AudioSessionControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSessionControl.swift; sourceTree = "<group>"; };
+		235F8B8F8A0A96D8C099E239 /* FrameBroadcaster.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameBroadcaster.swift; sourceTree = "<group>"; };
 		2DCB24CA12DF2A70DC3FBDEE /* Prompter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Prompter.swift; sourceTree = "<group>"; };
 		33F81447642C58B10DA58D33 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		44903AD6C31EAEAB56137A8B /* Camera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Camera.swift; sourceTree = "<group>"; };
 		4992D932CAB6FB5173F73368 /* SpatialConverter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpatialConverter.swift; sourceTree = "<group>"; };
 		661318A5F902678493E29E89 /* RokidHub.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RokidHub.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		679BA4D15B2A2F99B7965A96 /* Browser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Browser.swift; sourceTree = "<group>"; };
 		75878076993F2ED77430C5EB /* CaptionsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptionsModel.swift; sourceTree = "<group>"; };
 		790182D319B86FC660007AB2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		7E2F291585C7F5A9C366DB26 /* CaptionsViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptionsViews.swift; sourceTree = "<group>"; };
+		88ECF1759471E88244298638 /* Dashboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dashboard.swift; sourceTree = "<group>"; };
+		977B366889EC4047E395977D /* Speaker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Speaker.swift; sourceTree = "<group>"; };
+		9A1EF3AB86D2D5530E5AFFE8 /* RokidHubWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RokidHubWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9A62169728D8102A58A263FC /* CameraModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraModel.swift; sourceTree = "<group>"; };
 		A0315B1481AAE15B01B842A1 /* PlayerModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerModel.swift; sourceTree = "<group>"; };
+		A77D83E2B9C8C54E3AEDE6F2 /* RemoteCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteCommands.swift; sourceTree = "<group>"; };
 		ABB053DD3684A086D13BC2B0 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		ADF591933932A4A7180BC963 /* SpeechListener.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechListener.swift; sourceTree = "<group>"; };
+		B41E2B32E7B9D8137DFCBEE2 /* WatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchApp.swift; sourceTree = "<group>"; };
+		B5BBF2BD76789595C8EA016D /* Intents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents.swift; sourceTree = "<group>"; };
+		C32B0A264ABC5A9C1FE03888 /* WatchBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchBridge.swift; sourceTree = "<group>"; };
+		C824FB34BB0465B6056EC454 /* Assistant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Assistant.swift; sourceTree = "<group>"; };
+		C94F6C6BF2E01A447A01E3A0 /* Stored.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stored.swift; sourceTree = "<group>"; };
 		CD81EBA326FE95632F38BBCD /* NavigationModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationModel.swift; sourceTree = "<group>"; };
+		D2745B3B58DA1A3DD169995F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		D75C9ECDF90BE22337FEC4F1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		DD223A909B8BA2FE27344E26 /* GlassesRegistration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassesRegistration.swift; sourceTree = "<group>"; };
 		DEEBDCDA2C47BE26B8830505 /* NavigationViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationViews.swift; sourceTree = "<group>"; };
 		E23AE8AE1F5D0CE2DB053F66 /* GlassesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassesView.swift; sourceTree = "<group>"; };
+		EDF416015228E16F2C023CB7 /* VolumeButtons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VolumeButtons.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		23A2F519A7D49B4DFBA44B2C /* Browser */ = {
+			isa = PBXGroup;
+			children = (
+				679BA4D15B2A2F99B7965A96 /* Browser.swift */,
+			);
+			path = Browser;
+			sourceTree = "<group>";
+		};
+		3FB8BC264CE7509D47AC47F2 /* Checklist */ = {
+			isa = PBXGroup;
+			children = (
+				00704D53285540211386505C /* Checklist.swift */,
+			);
+			path = Checklist;
+			sourceTree = "<group>";
+		};
+		5A8AE3AB7202C66C8A4A1BE8 /* RokidHubWatch */ = {
+			isa = PBXGroup;
+			children = (
+				D75C9ECDF90BE22337FEC4F1 /* Assets.xcassets */,
+				D2745B3B58DA1A3DD169995F /* Info.plist */,
+				B41E2B32E7B9D8137DFCBEE2 /* WatchApp.swift */,
+			);
+			path = RokidHubWatch;
+			sourceTree = "<group>";
+		};
+		5F35E73C5D7C40D3FE530DE6 /* Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				88ECF1759471E88244298638 /* Dashboard.swift */,
+			);
+			path = Dashboard;
+			sourceTree = "<group>";
+		};
 		701A2289850E9A88F25A6BFE /* Navigation */ = {
 			isa = PBXGroup;
 			children = (
@@ -59,7 +150,9 @@
 		831FDC8C2B8FB9FDEDF9DF0D /* Camera */ = {
 			isa = PBXGroup;
 			children = (
-				44903AD6C31EAEAB56137A8B /* Camera.swift */,
+				9A62169728D8102A58A263FC /* CameraModel.swift */,
+				0843BEE83515308B8FCF2CCF /* CameraViews.swift */,
+				235F8B8F8A0A96D8C099E239 /* FrameBroadcaster.swift */,
 			);
 			path = Camera;
 			sourceTree = "<group>";
@@ -67,8 +160,12 @@
 		9E692F3C7A8AA8190FFA5740 /* Modules */ = {
 			isa = PBXGroup;
 			children = (
+				BFD09D9DE7937A84C03B7E1C /* Assistant */,
+				23A2F519A7D49B4DFBA44B2C /* Browser */,
 				831FDC8C2B8FB9FDEDF9DF0D /* Camera */,
 				BAE4DB0F3DFD780D1EC33CD7 /* Captions */,
+				3FB8BC264CE7509D47AC47F2 /* Checklist */,
+				5F35E73C5D7C40D3FE530DE6 /* Dashboard */,
 				701A2289850E9A88F25A6BFE /* Navigation */,
 				AD7A30DF43E0E4AB9F8230BE /* Player */,
 				AE15D43160A3B872A1D47A30 /* Prompter */,
@@ -91,7 +188,14 @@
 				ABB053DD3684A086D13BC2B0 /* ContentView.swift */,
 				DD223A909B8BA2FE27344E26 /* GlassesRegistration.swift */,
 				1247F31531B8306BCE41F7C7 /* Hub.swift */,
+				B5BBF2BD76789595C8EA016D /* Intents.swift */,
+				A77D83E2B9C8C54E3AEDE6F2 /* RemoteCommands.swift */,
 				01947AFDF280305D1AF52A8A /* RokidHubApp.swift */,
+				977B366889EC4047E395977D /* Speaker.swift */,
+				ADF591933932A4A7180BC963 /* SpeechListener.swift */,
+				C94F6C6BF2E01A447A01E3A0 /* Stored.swift */,
+				EDF416015228E16F2C023CB7 /* VolumeButtons.swift */,
+				C32B0A264ABC5A9C1FE03888 /* WatchBridge.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -110,6 +214,7 @@
 			isa = PBXGroup;
 			children = (
 				D6B89EA71C7D00ADFABF02CF /* RokidHub */,
+				5A8AE3AB7202C66C8A4A1BE8 /* RokidHubWatch */,
 				DBD36C2D8CB93367C150C492 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -131,6 +236,14 @@
 			path = Captions;
 			sourceTree = "<group>";
 		};
+		BFD09D9DE7937A84C03B7E1C /* Assistant */ = {
+			isa = PBXGroup;
+			children = (
+				C824FB34BB0465B6056EC454 /* Assistant.swift */,
+			);
+			path = Assistant;
+			sourceTree = "<group>";
+		};
 		D6B89EA71C7D00ADFABF02CF /* RokidHub */ = {
 			isa = PBXGroup;
 			children = (
@@ -147,6 +260,7 @@
 			isa = PBXGroup;
 			children = (
 				661318A5F902678493E29E89 /* RokidHub.app */,
+				9A1EF3AB86D2D5530E5AFFE8 /* RokidHubWatch.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -154,16 +268,36 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		2EC83BC6FD3B55B09D355C28 /* RokidHubWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C15DA3597A5E35BE356A710C /* Build configuration list for PBXNativeTarget "RokidHubWatch" */;
+			buildPhases = (
+				C78325F27BF693815B93755D /* Sources */,
+				EBFCF7E5C0A8491605C15324 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RokidHubWatch;
+			packageProductDependencies = (
+			);
+			productName = RokidHubWatch;
+			productReference = 9A1EF3AB86D2D5530E5AFFE8 /* RokidHubWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
 		70DA7D43533DBFFFAB2082FA /* RokidHub */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = A27C86848B9015614951CA98 /* Build configuration list for PBXNativeTarget "RokidHub" */;
 			buildPhases = (
 				02F25F93BA13FEC869EE9F9E /* Sources */,
 				55DB1D56F5202821327B239A /* Resources */,
+				D26F1B8F5BA320D1A58205D0 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				BA5EF8D30941D62103921BCD /* PBXTargetDependency */,
 			);
 			name = RokidHub;
 			packageProductDependencies = (
@@ -181,6 +315,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 2720;
 				TargetAttributes = {
+					2EC83BC6FD3B55B09D355C28 = {
+						DevelopmentTeam = RA75678CL9;
+						ProvisioningStyle = Automatic;
+					};
 					70DA7D43533DBFFFAB2082FA = {
 						DevelopmentTeam = RA75678CL9;
 						ProvisioningStyle = Automatic;
@@ -202,6 +340,7 @@
 			projectRoot = "";
 			targets = (
 				70DA7D43533DBFFFAB2082FA /* RokidHub */,
+				2EC83BC6FD3B55B09D355C28 /* RokidHubWatch */,
 			);
 		};
 /* End PBXProject section */
@@ -215,6 +354,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		EBFCF7E5C0A8491605C15324 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0FD25CF78A79B598E5B6BB5F /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -222,25 +369,54 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A36ECC18206D86F8DFA224C9 /* Assistant.swift in Sources */,
 				86FEA52E310169463C717201 /* AudioSessionControl.swift in Sources */,
-				37C0C9A61C3B5F8233CCB998 /* Camera.swift in Sources */,
+				017504AAAC70974A6E4B3DC6 /* Browser.swift in Sources */,
+				163787485ED89C63E3CEC599 /* CameraModel.swift in Sources */,
+				42704FDCF0E1CA99F8E67CF5 /* CameraViews.swift in Sources */,
 				D8294F65D1A1812F8C716E19 /* CaptionsModel.swift in Sources */,
 				C9F357033D239F120A0BF188 /* CaptionsViews.swift in Sources */,
+				8CCBB7CEE134C6FBD8F52C80 /* Checklist.swift in Sources */,
 				4F07CE5D2C5444E9C391CCB6 /* ContentView.swift in Sources */,
+				E8C6838E178263C7D4675D58 /* Dashboard.swift in Sources */,
+				BFB9FC7D96F8A2F6A1F753F1 /* FrameBroadcaster.swift in Sources */,
 				7F1F80212C919CFD83A19408 /* GlassesRegistration.swift in Sources */,
 				54F85653B655EC73DF7E7D66 /* GlassesView.swift in Sources */,
 				8D2D9236FB4D1FC291741953 /* Hub.swift in Sources */,
+				355B1A764AA0AB8A78BFC662 /* Intents.swift in Sources */,
 				06DE9B79AA3F9A2DBC627CA2 /* NavigationModel.swift in Sources */,
 				54F92A2CC43EE344B0BFDD02 /* NavigationViews.swift in Sources */,
 				57B2A51D8269DFBDD9B7E897 /* PlayerModel.swift in Sources */,
 				7944F6AA6827FEEAFDFF2C8E /* PlayerViews.swift in Sources */,
 				4781B50C31B5804C28004A92 /* Prompter.swift in Sources */,
+				8543B5EBC3B8F57651EA59FB /* RemoteCommands.swift in Sources */,
 				5A98A838190F0119A5878620 /* RokidHubApp.swift in Sources */,
 				94B752887CA1A1F4D47132AB /* SpatialConverter.swift in Sources */,
+				1B552151E139E7EA58E5453C /* Speaker.swift in Sources */,
+				001B7F41A0C8DB172E8EE454 /* SpeechListener.swift in Sources */,
+				EA0FF7570A41E8A55D8128C5 /* Stored.swift in Sources */,
+				28B5AF779781C8EE786A2E77 /* VolumeButtons.swift in Sources */,
+				2D49EDCBC119D83BE915A978 /* WatchBridge.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C78325F27BF693815B93755D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3525175AD8F7DE8125C05C07 /* WatchApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		BA5EF8D30941D62103921BCD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2EC83BC6FD3B55B09D355C28 /* RokidHubWatch */;
+			targetProxy = 31264F3E1E0E3EAC91764057 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		421537E16DC80AA542215149 /* Debug */ = {
@@ -337,7 +513,6 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -345,6 +520,20 @@
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
+		};
+		CB3DFCF149DA4FFFC53B6C48 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RokidHubWatch/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.uheine.RokidHub.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
 		};
 		D2EC42CEC261E8759B9EE707 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -399,7 +588,6 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
@@ -407,6 +595,20 @@
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
+		};
+		DD586C9F5554BA9686C755E3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RokidHubWatch/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.uheine.RokidHub.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
 		};
 /* End XCBuildConfiguration section */
 
@@ -425,6 +627,15 @@
 			buildConfigurations = (
 				949AC406FE0C3EAC9DA1F08F /* Debug */,
 				D2EC42CEC261E8759B9EE707 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C15DA3597A5E35BE356A710C /* Build configuration list for PBXNativeTarget "RokidHubWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DD586C9F5554BA9686C755E3 /* Debug */,
+				CB3DFCF149DA4FFFC53B6C48 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

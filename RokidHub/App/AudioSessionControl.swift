@@ -21,6 +21,31 @@ enum AudioSessionControl {
         }
     }
 
+    /// Für Sprachausgabe: nur umstellen, wenn gerade weder aufgenommen noch abgespielt wird.
+    static func activateForSpeech() async {
+        await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in
+            queue.async {
+                let session = AVAudioSession.sharedInstance()
+                if session.category != .playAndRecord && session.category != .playback {
+                    try? session.setCategory(.playback, mode: .voicePrompt, options: [.duckOthers])
+                }
+                try? session.setActive(true)
+                cont.resume()
+            }
+        }
+    }
+
+    /// Für die Lautstärketasten muss die Session aktiv sein; andere Audio-Apps laufen weiter.
+    static func activateForVolumeButtons() {
+        queue.async {
+            let session = AVAudioSession.sharedInstance()
+            if session.category == .soloAmbient {
+                try? session.setCategory(.ambient, options: .mixWithOthers)
+            }
+            try? session.setActive(true)
+        }
+    }
+
     static func deactivate() {
         queue.async {
             try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)

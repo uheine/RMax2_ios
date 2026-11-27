@@ -21,6 +21,8 @@ struct NavigationControls: View {
                     Button("Weiter") { model.skipStep(1) }
                 }
                 .buttonStyle(.borderless)
+                Toggle("Ansagen", isOn: $model.announce)
+                Button("Hinweis wiederholen") { model.repeatAnnouncement() }
                 Button("Navigation beenden", role: .destructive) { model.endRoute() }
             }
         } else {
@@ -36,8 +38,14 @@ struct NavigationControls: View {
                         .onSubmit { Task { await model.search() } }
                     if model.busy { ProgressView() }
                 }
+                Toggle("Abbiegehinweise ansagen", isOn: $model.announce)
+                Toggle("Kompass in der Brille", isOn: $model.showCompass)
             } footer: {
-                if let error = model.errorText { Text(error).foregroundStyle(.red) }
+                if let error = model.errorText {
+                    Text(error).foregroundStyle(.red)
+                } else {
+                    Text("Für Bus und Bahn öffnet ein langer Druck auf einen Treffer Apple Karten.")
+                }
             }
             if !model.results.isEmpty {
                 Section("Treffer") {
@@ -50,6 +58,11 @@ struct NavigationControls: View {
                                 if let address = item.address?.shortAddress {
                                     Text(address).font(.caption).foregroundStyle(.secondary)
                                 }
+                            }
+                        }
+                        .contextMenu {
+                            Button { model.openTransitInMaps(item) } label: {
+                                Label("Mit Bus & Bahn in Karten", systemImage: "tram.fill")
                             }
                         }
                     }
@@ -100,6 +113,23 @@ struct NavigationGlasses: View {
                 .padding(.bottom, 50)
             }
             .foregroundStyle(.white)
+        } else if model.showCompass, let heading = model.heading {
+            VStack(spacing: 24) {
+                Image(systemName: "location.north.fill")
+                    .font(.system(size: 160, weight: .bold))
+                    .foregroundStyle(.cyan)
+                    .rotationEffect(.degrees(-heading))
+                    .animation(.easeOut(duration: 0.3), value: heading)
+                Text("\(NavigationModel.cardinal(heading))  \(Int(heading))°")
+                    .font(.system(size: 80, weight: .bold).monospacedDigit())
+                    .foregroundStyle(.white)
+                if model.speedKmh >= 2 {
+                    Label("\(Int(model.speedKmh)) km/h", systemImage: "speedometer")
+                        .font(.system(size: 40, weight: .semibold).monospacedDigit())
+                        .foregroundStyle(.white.opacity(0.75))
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
             VStack(spacing: 16) {
                 Image(systemName: "location.north.line").font(.system(size: 90))

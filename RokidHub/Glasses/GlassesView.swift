@@ -3,18 +3,22 @@ import SwiftUI
 /// Wurzelansicht für die Brille (und die Vorschau auf dem iPhone).
 struct GlassesView: View {
     @Environment(Hub.self) private var hub
+    /// true für die kleine Vorschau auf dem iPhone.
+    var isPreview = false
 
     var body: some View {
+        // Echte Ansichten (Web) gehören in die Brille; ohne Brille in die Vorschau.
+        let primary = isPreview ? !hub.glassesConnected : true
         ZStack {
             Color.black
             // SBS-Videos sind bereits Side-by-Side und werden nicht verdoppelt.
             if hub.sbsDuplicate && hub.mode != .player {
                 HStack(spacing: 0) {
-                    GlassesCanvas(squeeze: true)
-                    GlassesCanvas(squeeze: true)
+                    GlassesCanvas(squeeze: true).environment(\.glassesPrimary, primary)
+                    GlassesCanvas(squeeze: true).environment(\.glassesPrimary, false)
                 }
             } else {
-                GlassesCanvas(squeeze: false)
+                GlassesCanvas(squeeze: false).environment(\.glassesPrimary, primary)
             }
         }
         .ignoresSafeArea()
@@ -52,6 +56,10 @@ private struct ModeContent: View {
         case .player: PlayerGlasses(model: hub.player)
         case .camera: CameraGlasses(model: hub.camera)
         case .navigation: NavigationGlasses(model: hub.navigation)
+        case .dashboard: DashboardGlasses(model: hub.dashboard)
+        case .assistant: AssistantGlasses(model: hub.assistant)
+        case .checklist: ChecklistGlasses(model: hub.checklist)
+        case .browser: BrowserGlasses(model: hub.browser)
         }
     }
 }

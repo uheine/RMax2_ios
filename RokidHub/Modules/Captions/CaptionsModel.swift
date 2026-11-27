@@ -1,5 +1,5 @@
-import AVFoundation
-import Speech
+import Foundation
+import FoundationModels
 import SwiftUI
 import Translation
 
@@ -10,75 +10,80 @@ final class CaptionsModel {
     static let sourceLanguages = ["de-DE", "en-US", "fr-FR", "es-ES", "it-IT", "tr-TR"]
     static let targetLanguages = ["", "de", "en", "fr", "es", "it", "tr"]
 
-    var sourceLocale = "de-DE" { didSet { if running { restart() } } }
+    enum Position: String, CaseIterable, Identifiable {
+        case bottom = "Unten", center = "Mitte", top = "Oben"
+        var id: String { rawValue }
+    }
+
+    struct Entry: Codable, Identifiable {
+        var id = UUID()
+        var date = Date()
+        var text: String
+        var translation: String?
+    }
+
+    var sourceLocale = Stored.string("captions.source", "de-DE") {
+        didSet {
+            Stored.set(sourceLocale, "captions.source")
+            if running { restart() }
+            updateTranslationConfig()
+        }
+    }
     /// Leer = keine Übersetzung.
-    var targetLanguage = "" { didSet { updateTranslationConfig() } }
-    var fontSize: Double = 54
+    var targetLanguage = Stored.string("captions.target", "") {
+        didSet {
+            Stored.set(targetLanguage, "captions.target")
+            updateTranslationConfig()
+        }
+    }
+    var fontSize = Stored.double("captions.font", 54) { didSet { Stored.set(fontSize, "captions.font") } }
+    var position = Stored.value("captions.position", Position.bottom) { didSet { Stored.set(position, "captions.position") } }
+    /// Wie viele fertige Zeilen über dem aktuellen Satz stehen bleiben.
+    var contextLines = Stored.double("captions.context", 2) { didSet { Stored.set(contextLines, "captions.context") } }
+    var showSummaryInGlasses = false
+
     private(set) var running = false
-    private(set) var lines: [String] = []
+    private(set) var history: [Entry] = Stored.codable("captions.history", [])
     private(set) var partial = ""
-    private(set) var translations: [String] = []
     private(set) var errorText: String?
     private(set) var translationConfig: TranslationSession.Configuration?
+    private(set) var summary: String?
+    private(set) var summarizing = false
 
-    private let engine = AVAudioEngine()
-    private let box = RequestBox()
-    private var recognizer: SFSpeechRecognizer?
-    private var task: SFSpeechRecognitionTask?
-    private var silenceTimer: Task<Void, Never>?
-    private var translationQueue: AsyncStream<String>.Continuation?
+    private let listener = SpeechListener()
+    private var translationQueue: AsyncStream<(UUID, String)>.Continuation?
+
+    init() { updateTranslationConfig() }
+
+    var lines: [String] { history.map(\.text) }
+    var lastTranslation: String? { history.last(where: { $0.translation != nil })?.translation }
 
     func toggle() {
         if running { stop() } else { Task { await start() } }
     }
 
     func clear() {
-        lines = []
-        translations = []
+        history = []
         partial = ""
+        summary = nil
+        save()
     }
 
     func start() async {
         errorText = nil
-        guard await Self.authorize() else {
-            errorText = "Mikrofon oder Spracherkennung nicht erlaubt (Einstellungen → RokidHub)."
-            return
-        }
-        guard let recognizer = SFSpeechRecognizer(locale: Locale(identifier: sourceLocale)), recognizer.isAvailable else {
-            errorText = "Spracherkennung für \(sourceLocale) nicht verfügbar."
-            return
-        }
-        self.recognizer = recognizer
-        do {
-            try await AudioSessionControl.activate(.record, mode: .measurement, options: .duckOthers)
-            let input = engine.inputNode
-            input.removeTap(onBus: 0)
-            let box = box
-            input.installTap(onBus: 0, bufferSize: 1024, format: input.outputFormat(forBus: 0)) { buffer, _ in
-                box.append(buffer)
-            }
-            engine.prepare()
-            try engine.start()
-        } catch {
-            errorText = "Audio konnte nicht gestartet werden: \(error.localizedDescription)"
+        if let error = await listener.start(locale: sourceLocale, handler: { [weak self] in self?.heard($0) }) {
+            errorText = error
             return
         }
         running = true
-        updateTranslationConfig()
-        beginSegment()
     }
 
     func stop() {
         guard running else { return }
         running = false
-        silenceTimer?.cancel()
-        task?.cancel()
-        task = nil
-        box.set(nil)
-        engine.stop()
-        engine.inputNode.removeTap(onBus: 0)
-        commit(partial)
-        AudioSessionControl.deactivate()
+        listener.stop()
+        partial = ""
+        save()
     }
 
     private func restart() {
@@ -86,47 +91,56 @@ final class CaptionsModel {
         Task { await start() }
     }
 
-    /// Ein Segment = eine Erkennungsanfrage. Nach einer Sprechpause wird es abgeschlossen,
-    /// damit Zeilen zügig fertig werden (und übersetzt werden können).
-    private func beginSegment() {
-        guard running, let recognizer else { return }
-        let request = SFSpeechAudioBufferRecognitionRequest()
-        request.shouldReportPartialResults = true
-        request.addsPunctuation = true
-        if recognizer.supportsOnDeviceRecognition { request.requiresOnDeviceRecognition = true }
-        box.set(request)
-        task = recognizer.recognitionTask(with: request) { [weak self] result, error in
-            let text = result?.bestTranscription.formattedString
-            let isFinal = result?.isFinal ?? false
-            let failed = error != nil
-            Task { @MainActor in self?.handle(text: text, isFinal: isFinal, failed: failed) }
+    private func heard(_ event: SpeechListener.Event) {
+        switch event {
+        case .partial(let text): partial = text
+        case .final(let text):
+            partial = ""
+            let entry = Entry(text: text)
+            history.append(entry)
+            if history.count > 500 { history.removeFirst(history.count - 500) }
+            translationQueue?.yield((entry.id, text))
+            if history.count % 10 == 0 { save() }
         }
     }
 
-    private func handle(text: String?, isFinal: Bool, failed: Bool) {
-        guard running else { return }
-        if let text { partial = text }
-        if isFinal || failed {
-            silenceTimer?.cancel()
-            commit(partial)
-            beginSegment()
+    private func save() { Stored.setCodable(history, "captions.history") }
+
+    /// Mitschrift als Text zum Teilen.
+    var transcript: String {
+        history.map { entry in
+            var line = "[\(entry.date.formatted(date: .omitted, time: .shortened))] \(entry.text)"
+            if let translation = entry.translation { line += "\n    → \(translation)" }
+            return line
+        }
+        .joined(separator: "\n")
+    }
+
+    // MARK: Zusammenfassung (Sprachmodell auf dem Gerät)
+
+    var summaryAvailable: Bool {
+        if case .available = SystemLanguageModel.default.availability { return true }
+        return false
+    }
+
+    func summarize() async {
+        guard !history.isEmpty, !summarizing else { return }
+        guard summaryAvailable else {
+            errorText = "Apple Intelligence ist auf diesem iPhone nicht verfügbar oder nicht eingeschaltet."
             return
         }
-        silenceTimer?.cancel()
-        silenceTimer = Task { [weak self] in
-            try? await Task.sleep(for: .seconds(1.4))
-            guard !Task.isCancelled else { return }
-            self?.box.endAudio()
+        summarizing = true
+        defer { summarizing = false }
+        let session = LanguageModelSession(instructions: """
+            Du fasst Mitschriften von Gesprächen zusammen. Antworte auf Deutsch in höchstens fünf kurzen \
+            Stichpunkten, die mit „• “ beginnen. Kein Markdown.
+            """)
+        let text = history.suffix(200).map(\.text).joined(separator: "\n")
+        do {
+            summary = try await session.respond(to: text).content
+        } catch {
+            errorText = "Zusammenfassung fehlgeschlagen: \(error.localizedDescription)"
         }
-    }
-
-    private func commit(_ text: String) {
-        partial = ""
-        let line = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !line.isEmpty else { return }
-        lines.append(line)
-        if lines.count > 20 { lines.removeFirst(lines.count - 20) }
-        translationQueue?.yield(line)
     }
 
     // MARK: Übersetzung
@@ -142,46 +156,22 @@ final class CaptionsModel {
             translationConfig = nil
             return
         }
-        translations = []
         translationConfig = .init(source: source, target: target)
     }
 
     /// Läuft, solange die Konfiguration gilt; übersetzt jede fertige Zeile.
     func runTranslation(with session: TranslationSession) async {
-        let (stream, continuation) = AsyncStream<String>.makeStream()
+        let (stream, continuation) = AsyncStream<(UUID, String)>.makeStream()
         translationQueue = continuation
-        for await line in stream {
+        for await (id, line) in stream {
             do {
                 let response = try await session.translate(line)
-                translations.append(response.targetText)
-                if translations.count > 20 { translations.removeFirst(translations.count - 20) }
+                if let index = history.firstIndex(where: { $0.id == id }) {
+                    history[index].translation = response.targetText
+                }
             } catch {
                 errorText = "Übersetzung fehlgeschlagen: \(error.localizedDescription)"
             }
         }
     }
-
-    private static func authorize() async -> Bool {
-        let speech = await withCheckedContinuation { cont in
-            SFSpeechRecognizer.requestAuthorization { cont.resume(returning: $0 == .authorized) }
-        }
-        guard speech else { return false }
-        return await AVAudioApplication.requestRecordPermission()
-    }
-}
-
-/// Hält die aktuelle Erkennungsanfrage; der Audio-Tap läuft auf einem fremden Thread.
-private final class RequestBox: @unchecked Sendable {
-    private let lock = NSLock()
-    private var request: SFSpeechAudioBufferRecognitionRequest?
-
-    func set(_ new: SFSpeechAudioBufferRecognitionRequest?) {
-        lock.withLock {
-            request?.endAudio()
-            request = new
-        }
-    }
-
-    func append(_ buffer: AVAudioPCMBuffer) { lock.withLock { request?.append(buffer) } }
-    func endAudio() { lock.withLock { request?.endAudio() } }
 }

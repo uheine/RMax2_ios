@@ -7,13 +7,32 @@ import SwiftUI
 @Observable
 final class NavigationModel: NSObject, CLLocationManagerDelegate {
     enum Transport: String, CaseIterable, Identifiable {
-        case walking = "Zu Fuß", automobile = "Auto"
+        case walking = "Zu Fuß", cycling = "Rad", automobile = "Auto"
         var id: String { rawValue }
-        var mk: MKDirectionsTransportType { self == .walking ? .walking : .automobile }
+        var mk: MKDirectionsTransportType {
+            switch self {
+            case .walking: .walking
+            case .cycling: .cycling
+            case .automobile: .automobile
+            }
+        }
+        /// Ab welcher Entfernung der nächste Hinweis vorab angesagt wird.
+        var announceDistance: CLLocationDistance {
+            switch self {
+            case .walking: 40
+            case .cycling: 100
+            case .automobile: 300
+            }
+        }
     }
 
     var query = ""
-    var transport: Transport = .walking
+    var transport = Stored.value("nav.transport", Transport.walking) { didSet { Stored.set(transport, "nav.transport") } }
+    /// Abbiegehinweise vorlesen.
+    var announce = Stored.bool("nav.announce", true) { didSet { Stored.set(announce, "nav.announce") } }
+    /// Kompass in der Brille, solange keine Route aktiv ist.
+    var showCompass = Stored.bool("nav.compass", true) { didSet { Stored.set(showCompass, "nav.compass") } }
+    private(set) var heading: CLLocationDirection?
     private(set) var results: [MKMapItem] = []
     private(set) var destinationName: String?
     private(set) var steps: [MKRoute.Step] = []
@@ -28,6 +47,7 @@ final class NavigationModel: NSObject, CLLocationManagerDelegate {
 
     private let manager = CLLocationManager()
     private var expectedTravelTime: TimeInterval = 0
+    private var announcedNear: Int?
 
     var active: Bool { !steps.isEmpty }
     var currentStep: MKRoute.Step? { steps.indices.contains(stepIndex) ? steps[stepIndex] : nil }
@@ -42,6 +62,7 @@ final class NavigationModel: NSObject, CLLocationManagerDelegate {
     func requestLocation() {
         manager.requestWhenInUseAuthorization()
         manager.startUpdatingLocation()
+        if CLLocationManager.headingAvailable() { manager.startUpdatingHeading() }
     }
 
     func search() async {
@@ -84,7 +105,9 @@ final class NavigationModel: NSObject, CLLocationManagerDelegate {
             arrival = Date().addingTimeInterval(route.expectedTravelTime)
             destinationName = item.name
             results = []
+            announcedNear = nil
             if let location { update(with: location) }
+            if announce, let first = currentStep { Speaker.shared.say(first.instructions) }
         } catch {
             errorText = "Route fehlgeschlagen: \(error.localizedDescription)"
         }
@@ -100,6 +123,18 @@ final class NavigationModel: NSObject, CLLocationManagerDelegate {
         guard active else { return }
         stepIndex = max(0, min(steps.count - 1, stepIndex + delta))
         if let location { update(with: location) }
+        repeatAnnouncement()
+    }
+
+    /// Aktuellen Hinweis (nochmal) ansagen.
+    func repeatAnnouncement() {
+        guard let step = currentStep else { return }
+        Speaker.shared.say("In \(Self.spoken(distanceToStep)): \(step.instructions)")
+    }
+
+    /// Öffentliche Verkehrsmittel führt Apple Karten selbst (MapKit liefert dafür keine Einzelschritte).
+    func openTransitInMaps(_ item: MKMapItem) {
+        item.openInMaps(launchOptions: [MKLaunchOptionsDirectionsModeKey: MKLaunchOptionsDirectionsModeTransit])
     }
 
     private func update(with location: CLLocation) {
@@ -111,6 +146,11 @@ final class NavigationModel: NSObject, CLLocationManagerDelegate {
         if distanceToStep < 20, stepIndex < steps.count - 1 {
             stepIndex += 1
             distanceToStep = location.distance(from: Self.endPoint(of: steps[stepIndex]))
+            announcedNear = nil
+            if announce { Speaker.shared.say(steps[stepIndex].instructions) }
+        } else if announce, announcedNear != stepIndex, distanceToStep < transport.announceDistance, distanceToStep > 25 {
+            announcedNear = stepIndex
+            Speaker.shared.say("In \(Self.spoken(distanceToStep)): \(step.instructions)")
         }
         let later = steps.dropFirst(stepIndex + 1).reduce(0) { $0 + $1.distance }
         remaining = distanceToStep + later
@@ -132,6 +172,11 @@ final class NavigationModel: NSObject, CLLocationManagerDelegate {
         Task { @MainActor in self.update(with: last) }
     }
 
+    nonisolated func locationManager(_ manager: CLLocationManager, didUpdateHeading newHeading: CLHeading) {
+        let value = newHeading.trueHeading >= 0 ? newHeading.trueHeading : newHeading.magneticHeading
+        Task { @MainActor in self.heading = value }
+    }
+
     nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
         let text = error.localizedDescription
         Task { @MainActor in self.errorText = "Standort: \(text)" }
@@ -142,6 +187,15 @@ final class NavigationModel: NSObject, CLLocationManagerDelegate {
     static func format(_ meters: CLLocationDistance) -> String {
         if meters < 1000 { return "\(Int((meters / 10).rounded()) * 10) m" }
         return String(format: "%.1f km", meters / 1000)
+    }
+
+    static func spoken(_ meters: CLLocationDistance) -> String {
+        meters < 1000 ? "\(Int((meters / 10).rounded()) * 10) Metern" : String(format: "%.1f Kilometern", meters / 1000)
+    }
+
+    static func cardinal(_ degrees: CLLocationDirection) -> String {
+        let names = ["N", "NO", "O", "SO", "S", "SW", "W", "NW"]
+        return names[Int((degrees / 45).rounded()) % 8]
     }
 
     static func symbol(for instruction: String) -> String {

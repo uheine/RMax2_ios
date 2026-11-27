@@ -7,26 +7,41 @@ struct ContentView: View {
     var body: some View {
         @Bindable var hub = hub
         TabView(selection: $hub.mode) {
-            Tab(HubMode.captions.title, systemImage: HubMode.captions.symbol, value: HubMode.captions) {
-                ModuleScreen { CaptionsControls() }
-            }
-            Tab(HubMode.prompter.title, systemImage: HubMode.prompter.symbol, value: HubMode.prompter) {
-                ModuleScreen { PrompterControls() }
-            }
-            Tab(HubMode.player.title, systemImage: HubMode.player.symbol, value: HubMode.player) {
-                ModuleScreen { PlayerControls() }
-            }
-            Tab(HubMode.camera.title, systemImage: HubMode.camera.symbol, value: HubMode.camera) {
-                ModuleScreen { CameraControls() }
-            }
-            Tab(HubMode.navigation.title, systemImage: HubMode.navigation.symbol, value: HubMode.navigation) {
-                ModuleScreen { NavigationControls() }
+            ForEach(HubMode.allCases) { mode in
+                Tab(mode.title, systemImage: mode.symbol, value: mode) {
+                    ModuleScreen { Self.controls(for: mode) }
+                }
             }
         }
-        .background(GlassesRegistration().frame(width: 0, height: 0))
-        // Übersetzung hängt an der Wurzel, damit sie beim Tab-Wechsel nicht abbricht.
+        .background {
+            ZStack {
+                GlassesRegistration()
+                if hub.volumeButtons { VolumeButtonsHost() }
+            }
+            .frame(width: 0, height: 0)
+        }
+        // Übersetzungen hängen an der Wurzel, damit sie beim Tab-Wechsel nicht abbrechen.
         .translationTask(hub.captions.translationConfig) { session in
             await hub.captions.runTranslation(with: session)
+        }
+        .translationTask(hub.camera.translationConfig) { session in
+            await hub.camera.runTranslation(with: session)
+        }
+        .onAppear { hub.launch() }
+    }
+
+    @ViewBuilder
+    private static func controls(for mode: HubMode) -> some View {
+        switch mode {
+        case .captions: CaptionsControls()
+        case .prompter: PrompterControls()
+        case .player: PlayerControls()
+        case .camera: CameraControls()
+        case .navigation: NavigationControls()
+        case .dashboard: DashboardControls()
+        case .assistant: AssistantControls()
+        case .checklist: ChecklistControls()
+        case .browser: BrowserControls()
         }
     }
 }
@@ -49,15 +64,18 @@ private struct ModuleScreen<Controls: View>: View {
                         Toggle("Vorschau", isOn: $hub.showPreview).labelsHidden()
                     }
                     if hub.showPreview {
-                        GlassesView()
+                        GlassesView(isPreview: true)
                             .aspectRatio(16 / 9, contentMode: .fit)
                             .clipShape(RoundedRectangle(cornerRadius: 10))
                             .listRowInsets(EdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8))
                     }
                     Toggle("3D-Modus der Brille (Side-by-Side)", isOn: $hub.sbsDuplicate)
+                    Toggle("Lautstärketasten steuern", isOn: $hub.volumeButtons)
                 } footer: {
                     if !hub.glassesConnected {
                         Text("Rokid Max 2 per USB-C anstecken. Die Brille zeigt dann eigenen Inhalt, das iPhone bleibt Fernbedienung.")
+                    } else if hub.volumeButtons {
+                        Text("Lauter/Leiser blättert im Prompter, Player, Browser und bei Schritten. Die Lautstärke bleibt dabei auf der Mitte.")
                     }
                 }
                 controls
