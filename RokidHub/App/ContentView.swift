@@ -9,7 +9,7 @@ struct ContentView: View {
         TabView(selection: $hub.mode) {
             ForEach(HubMode.allCases) { mode in
                 Tab(mode.title, systemImage: mode.symbol, value: mode) {
-                    ModuleScreen { Self.controls(for: mode) }
+                    ModuleScreen(mode: mode) { Self.controls(for: mode) }
                 }
             }
         }
@@ -49,6 +49,7 @@ struct ContentView: View {
 /// Gemeinsamer Rahmen: Statuszeile, Brillen-Vorschau, darunter die Bedienung des Moduls.
 private struct ModuleScreen<Controls: View>: View {
     @Environment(Hub.self) private var hub
+    let mode: HubMode
     @ViewBuilder var controls: Controls
 
     var body: some View {
@@ -80,8 +81,11 @@ private struct ModuleScreen<Controls: View>: View {
                 }
                 controls
             }
-            .navigationTitle(hub.mode.title)
+            .navigationTitle(mode.title)
             .navigationBarTitleDisplayMode(.inline)
         }
+        // Ab sechs Tabs landen Funktionen unter „Mehr“; dort meldet TabView die Auswahl
+        // nicht zuverlässig. Deshalb setzt der sichtbare Tab den Modus selbst.
+        .onAppear { if hub.mode != mode { hub.mode = mode } }
     }
 }
