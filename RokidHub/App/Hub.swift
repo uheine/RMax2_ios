@@ -5,7 +5,7 @@ enum HubMode: String, CaseIterable, Identifiable, Sendable {
     case dashboard, assistant, captions, player, camera, prompter, navigation, checklist, browser
 
     /// Direkt in der Tab-Leiste; der Rest steht unter „Mehr“.
-    static let main: [HubMode] = [.dashboard, .assistant, .captions, .player]
+    static let main: [HubMode] = [.dashboard, .assistant, .captions, .camera]
     static let more: [HubMode] = allCases.filter { !main.contains($0) }
 
     var id: String { rawValue }
