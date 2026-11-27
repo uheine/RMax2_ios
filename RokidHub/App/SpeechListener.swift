@@ -11,11 +11,14 @@ final class SpeechListener {
         case final(String)
     }
 
-    private(set) var running = false
+    private(set) var running = false { didSet { if running != oldValue { Self.activeCount += running ? 1 : -1 } } }
+    /// Wie viele Erkennungen gerade das Mikrofon nutzen (für die Sprachausgabe).
+    static var activeCount = 0
     /// Nach dieser Pause gilt ein Abschnitt als fertig.
     var pause: Duration
 
-    private let engine = AVAudioEngine()
+    private var engine = AVAudioEngine()
+    private var starting = false
     private let box = SpeechRequestBox()
     private var recognizer: SFSpeechRecognizer?
     private var task: SFSpeechRecognitionTask?
@@ -36,19 +39,30 @@ final class SpeechListener {
         guard let recognizer = SFSpeechRecognizer(locale: Locale(identifier: locale)), recognizer.isAvailable else {
             return "Spracherkennung für \(locale) nicht verfügbar."
         }
+        guard !starting else { return nil }
+        starting = true
+        defer { starting = false }
         self.recognizer = recognizer
         self.handler = handler
         do {
             try await AudioSessionControl.activate(.playAndRecord, mode: .default, options: [.duckOthers, .defaultToSpeaker])
+            // Nach Sprachausgabe oder Wechsel des Mikrofons (z. B. Brille per USB-C) ändert sich das
+            // Hardware-Format. Eine wiederverwendete Engine kennt noch das alte und der Tap stürzt ab.
+            // Deshalb jedes Mal eine frische Engine und das aktuelle Format der Hardware.
+            engine = AVAudioEngine()
             let input = engine.inputNode
-            input.removeTap(onBus: 0)
+            let format = input.inputFormat(forBus: 0)
+            guard format.sampleRate > 0, format.channelCount > 0 else {
+                return "Kein Mikrofon verfügbar."
+            }
             let box = box
-            input.installTap(onBus: 0, bufferSize: 1024, format: input.outputFormat(forBus: 0)) { buffer, _ in
+            input.installTap(onBus: 0, bufferSize: 1024, format: format) { buffer, _ in
                 box.append(buffer)
             }
             engine.prepare()
             try engine.start()
         } catch {
+            engine.inputNode.removeTap(onBus: 0)
             return "Audio konnte nicht gestartet werden: \(error.localizedDescription)"
         }
         running = true

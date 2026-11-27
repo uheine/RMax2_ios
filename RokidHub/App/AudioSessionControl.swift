@@ -21,16 +21,22 @@ enum AudioSessionControl {
         }
     }
 
-    /// Für Sprachausgabe: nur umstellen, wenn gerade weder aufgenommen noch abgespielt wird.
-    static func activateForSpeech() async {
-        await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in
+    /// Für Sprachausgabe. Läuft keine Aufnahme, wird auf reine Wiedergabe umgestellt: Im
+    /// Aufnahme-Modus (bei USB-Mikrofon nur 16 kHz) klingt die Stimme verzerrt.
+    /// Ein laufendes Video (Kategorie .playback) bleibt unangetastet.
+    /// Gibt zurück, ob umgeschaltet wurde (dann braucht die Audio-Ausgabe einen Moment).
+    @discardableResult
+    static func activateForSpeech(recording: Bool) async -> Bool {
+        await withCheckedContinuation { (cont: CheckedContinuation<Bool, Never>) in
             queue.async {
                 let session = AVAudioSession.sharedInstance()
-                if session.category != .playAndRecord && session.category != .playback {
-                    try? session.setCategory(.playback, mode: .voicePrompt, options: [.duckOthers])
+                var changed = false
+                if !recording && session.category != .playback {
+                    try? session.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
+                    changed = true
                 }
                 try? session.setActive(true)
-                cont.resume()
+                cont.resume(returning: changed)
             }
         }
     }
