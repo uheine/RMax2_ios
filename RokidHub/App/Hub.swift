@@ -2,13 +2,17 @@ import SwiftUI
 
 /// Die Funktionen der App. Was gerade gewählt ist, zeigt die Brille an.
 enum HubMode: String, CaseIterable, Identifiable, Sendable {
-    case captions, prompter, player, camera, navigation, dashboard, assistant, checklist, browser
+    case dashboard, assistant, captions, player, camera, prompter, navigation, checklist, browser
+
+    /// Direkt in der Tab-Leiste; der Rest steht unter „Mehr“.
+    static let main: [HubMode] = [.dashboard, .assistant, .captions, .player]
+    static let more: [HubMode] = allCases.filter { !main.contains($0) }
 
     var id: String { rawValue }
 
     var title: String {
         switch self {
-        case .captions: "Untertitel"
+        case .captions: "Translate"
         case .prompter: "Prompter"
         case .player: "Player"
         case .camera: "Kamera"
@@ -94,7 +98,7 @@ final class Hub {
         case .camera: camera.stop()
         case .navigation: break // Navigation läuft im Hintergrund weiter
         case .dashboard: dashboard.stop()
-        case .assistant: assistant.stopListening()
+        case .assistant: assistant.deactivate()
         case .checklist: checklist.stopVoice()
         case .browser: browser.stopSnapshots()
         }
@@ -107,6 +111,7 @@ final class Hub {
         case .camera: camera.start()
         case .dashboard: dashboard.start()
         case .browser: browser.startSnapshots()
+        case .assistant: assistant.activate()
         default: break
         }
     }

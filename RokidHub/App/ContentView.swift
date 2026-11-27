@@ -4,13 +4,48 @@ import Translation
 struct ContentView: View {
     @Environment(Hub.self) private var hub
 
+    private enum TabID: Hashable {
+        case mode(HubMode)
+        case more
+    }
+
+    @State private var tab: TabID = .more
+    @State private var morePath: [HubMode] = []
+
     var body: some View {
-        @Bindable var hub = hub
-        TabView(selection: $hub.mode) {
-            ForEach(HubMode.allCases) { mode in
-                Tab(mode.title, systemImage: mode.symbol, value: mode) {
-                    ModuleScreen(mode: mode) { Self.controls(for: mode) }
+        // Das iPhone zeigt höchstens fünf Tabs, deshalb ein eigenes „Mehr“ für den Rest.
+        TabView(selection: $tab) {
+            ForEach(HubMode.main) { mode in
+                Tab(mode.title, systemImage: mode.symbol, value: TabID.mode(mode)) {
+                    NavigationStack {
+                        ModuleScreen(mode: mode) { Self.controls(for: mode) }
+                    }
                 }
+            }
+            Tab("Mehr", systemImage: "ellipsis.circle", value: TabID.more) {
+                NavigationStack(path: $morePath) {
+                    List(HubMode.more) { mode in
+                        NavigationLink(value: mode) {
+                            Label(mode.title, systemImage: mode.symbol)
+                        }
+                    }
+                    .navigationTitle("Mehr")
+                    .navigationDestination(for: HubMode.self) { mode in
+                        ModuleScreen(mode: mode) { Self.controls(for: mode) }
+                    }
+                }
+            }
+        }
+        .onChange(of: tab) { _, new in
+            if case .mode(let mode) = new { hub.mode = mode }
+        }
+        // Wechsel von außen (Watch, Siri) auf den passenden Bildschirm übertragen.
+        .onChange(of: hub.mode, initial: true) { _, mode in
+            if HubMode.main.contains(mode) {
+                tab = .mode(mode)
+            } else {
+                tab = .more
+                if morePath.last != mode { morePath = [mode] }
             }
         }
         .background {
@@ -54,8 +89,7 @@ private struct ModuleScreen<Controls: View>: View {
 
     var body: some View {
         @Bindable var hub = hub
-        NavigationStack {
-            Form {
+        Form {
                 Section {
                     HStack {
                         Label(hub.glassesConnected ? "Brille verbunden" : "Keine Brille",
@@ -80,12 +114,10 @@ private struct ModuleScreen<Controls: View>: View {
                     }
                 }
                 controls
-            }
-            .navigationTitle(mode.title)
-            .navigationBarTitleDisplayMode(.inline)
         }
-        // Ab sechs Tabs landen Funktionen unter „Mehr“; dort meldet TabView die Auswahl
-        // nicht zuverlässig. Deshalb setzt der sichtbare Tab den Modus selbst.
+        .navigationTitle(mode.title)
+        .navigationBarTitleDisplayMode(.inline)
+        // Der sichtbare Bildschirm bestimmt, was die Brille zeigt.
         .onAppear { if hub.mode != mode { hub.mode = mode } }
     }
 }

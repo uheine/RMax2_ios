@@ -7,8 +7,8 @@ import Translation
 @MainActor
 @Observable
 final class CaptionsModel {
-    static let sourceLanguages = ["de-DE", "en-US", "fr-FR", "es-ES", "it-IT", "tr-TR"]
-    static let targetLanguages = ["", "de", "en", "fr", "es", "it", "tr"]
+    static let sourceLanguages = ["en-US", "de-DE", "fr-FR", "es-ES", "it-IT", "pl-PL", "ru-RU", "tr-TR"]
+    static let targetLanguages = ["", "de", "en", "fr", "es", "it", "pl", "ru", "tr"]
 
     enum Position: String, CaseIterable, Identifiable {
         case bottom = "Unten", center = "Mitte", top = "Oben"
@@ -22,7 +22,7 @@ final class CaptionsModel {
         var translation: String?
     }
 
-    var sourceLocale = Stored.string("captions.source", "de-DE") {
+    var sourceLocale = Stored.string("captions.source", "en-US") {
         didSet {
             Stored.set(sourceLocale, "captions.source")
             if running { restart() }
@@ -30,7 +30,7 @@ final class CaptionsModel {
         }
     }
     /// Leer = keine Übersetzung.
-    var targetLanguage = Stored.string("captions.target", "") {
+    var targetLanguage = Stored.string("captions.target", "de") {
         didSet {
             Stored.set(targetLanguage, "captions.target")
             updateTranslationConfig()

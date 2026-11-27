@@ -109,7 +109,7 @@ struct CaptionsGlasses: View {
     private var captions: some View {
         VStack(alignment: .leading, spacing: 14) {
             if !model.running && model.history.isEmpty {
-                Text("Untertitel bereit – am iPhone starten")
+                Text("Translate bereit – am iPhone starten")
                     .font(.system(size: 40, weight: .medium))
                     .foregroundStyle(.gray)
             }

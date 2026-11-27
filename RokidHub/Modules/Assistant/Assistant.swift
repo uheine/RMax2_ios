@@ -9,6 +9,13 @@ final class AssistantModel {
     var question = ""
     var locale = Stored.string("assistant.locale", "de-DE") { didSet { Stored.set(locale, "assistant.locale") } }
     var speakAnswers = Stored.bool("assistant.speak", false) { didSet { Stored.set(speakAnswers, "assistant.speak") } }
+    /// Freihändig: hört automatisch zu, sobald der Assistent aktiv ist, und nach jeder Antwort erneut.
+    var handsFree = Stored.bool("assistant.handsFree", true) {
+        didSet {
+            Stored.set(handsFree, "assistant.handsFree")
+            if handsFree && active && !busy { startListening() }
+        }
+    }
     private(set) var answer = ""
     private(set) var listening = false
     private(set) var busy = false
@@ -18,6 +25,10 @@ final class AssistantModel {
     private let listener = SpeechListener(pause: .seconds(1.2))
     private var session: LanguageModelSession?
     private var answerTask: Task<Void, Never>?
+    /// true, solange der Assistent in der Brille angezeigt wird.
+    private var active = false
+    /// Beim ersten Wort einer neuen Frage die alte Antwort ausblenden.
+    private var clearOnSpeech = false
 
     var availabilityText: String? {
         switch SystemLanguageModel.default.availability {
@@ -29,13 +40,25 @@ final class AssistantModel {
         }
     }
 
+    /// Assistent wird angezeigt: freihändig sofort zuhören.
+    func activate() {
+        active = true
+        if handsFree { startListening() }
+    }
+
+    func deactivate() {
+        active = false
+        stopListening()
+        Speaker.shared.stop()
+    }
+
     func toggleListening() { listening ? stopListening() : startListening() }
 
     func startListening() {
-        guard !listening else { return }
+        guard !listening, !busy else { return }
         Speaker.shared.stop()
         errorText = nil
-        question = ""
+        clearOnSpeech = true
         listening = true
         let handler: (SpeechListener.Event) -> Void = { [weak self] in self?.heard($0) }
         Task {
@@ -53,12 +76,28 @@ final class AssistantModel {
 
     private func heard(_ event: SpeechListener.Event) {
         switch event {
-        case .partial(let text): question = text
+        case .partial(let text):
+            if clearOnSpeech {
+                clearOnSpeech = false
+                answer = ""
+            }
+            question = text
         case .final(let text):
             question = text
             stopListening()
-            ask()
+            if SpeechListener.keys(text) == ["neues", "gesprach"] {
+                newConversation()
+                listenAgain()
+            } else {
+                ask()
+            }
         }
+    }
+
+    /// Freihändig: nach der Antwort (bzw. nach dem Vorlesen) wieder zuhören.
+    private func listenAgain() {
+        guard handsFree, active else { return }
+        startListening()
     }
 
     func ask() {
@@ -85,9 +124,16 @@ final class AssistantModel {
                     answer = snapshot.content
                 }
                 exchanges.append((prompt, answer))
-                if speakAnswers { Speaker.shared.say(answer, language: locale) }
+                busy = false
+                if speakAnswers {
+                    Speaker.shared.say(answer, language: locale) { self.listenAgain() }
+                } else {
+                    listenAgain()
+                }
             } catch {
                 errorText = "Keine Antwort: \(error.localizedDescription)"
+                busy = false
+                listenAgain()
             }
         }
     }
@@ -123,6 +169,7 @@ struct AssistantControls: View {
             Picker("Sprache", selection: $model.locale) {
                 ForEach(CaptionsModel.sourceLanguages, id: \.self) { Text(CaptionsControls.name($0)).tag($0) }
             }
+            Toggle("Freihändig (hört automatisch zu)", isOn: $model.handsFree)
             Toggle("Antworten vorlesen", isOn: $model.speakAnswers)
             Button("Neues Gespräch", role: .destructive) { model.newConversation() }
                 .disabled(model.exchanges.isEmpty && model.answer.isEmpty)
@@ -130,7 +177,7 @@ struct AssistantControls: View {
             if let error = model.errorText ?? model.availabilityText {
                 Text(error).foregroundStyle(.red)
             } else {
-                Text("Läuft komplett auf dem iPhone, ohne Cloud. Folgefragen beziehen sich auf das bisherige Gespräch.")
+                Text("Freihändig hört der Assistent zu, sobald er angezeigt wird, und nach jeder Antwort erneut. „Neues Gespräch“ sagen setzt zurück. Läuft komplett auf dem iPhone, ohne Cloud.")
             }
         }
         if !model.exchanges.isEmpty {

@@ -7,7 +7,7 @@ extension HubMode: AppEnum {
 
     static var caseDisplayRepresentations: [HubMode: DisplayRepresentation] {
         [
-            .captions: DisplayRepresentation(title: "Untertitel", image: .init(systemName: "captions.bubble")),
+            .captions: DisplayRepresentation(title: "Translate", image: .init(systemName: "captions.bubble")),
             .prompter: DisplayRepresentation(title: "Prompter", image: .init(systemName: "text.alignleft")),
             .player: DisplayRepresentation(title: "Player", image: .init(systemName: "play.rectangle")),
             .camera: DisplayRepresentation(title: "Kamera", image: .init(systemName: "camera")),
@@ -95,8 +95,8 @@ struct PreviousStepIntent: AppIntent {
 struct RokidShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(intent: StartCaptionsIntent(),
-                    phrases: ["Starte Untertitel in \(.applicationName)", "\(.applicationName) Untertitel"],
-                    shortTitle: "Untertitel", systemImageName: "captions.bubble")
+                    phrases: ["Starte Übersetzung in \(.applicationName)", "Starte Untertitel in \(.applicationName)", "\(.applicationName) Translate"],
+                    shortTitle: "Translate", systemImageName: "captions.bubble")
         AppShortcut(intent: OpenModeIntent(),
                     phrases: ["Öffne \(\.$mode) in \(.applicationName)", "\(.applicationName) \(\.$mode)"],
                     shortTitle: "Funktion öffnen", systemImageName: "eyeglasses")
