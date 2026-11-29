@@ -2,7 +2,7 @@ import FoundationModels
 import SwiftUI
 
 /// Sprachassistent: Frage per Stimme oder Tastatur, Antwort erscheint in der Brille.
-/// Nutzt das Sprachmodell von Apple Intelligence direkt auf dem iPhone.
+/// Nutzt Apple Intelligence auf dem iPhone oder, je nach Einstellung, Claude bzw. OpenAI mit eigenem API-Key.
 @MainActor
 @Observable
 final class AssistantModel {
@@ -30,7 +30,22 @@ final class AssistantModel {
     /// Beim ersten Wort einer neuen Frage die alte Antwort ausblenden.
     private var clearOnSpeech = false
 
+    private static let instructions = """
+        Du bist ein hilfreicher Assistent. Deine Antworten erscheinen in einer Datenbrille. \
+        Antworte kurz und klar in höchstens drei Sätzen, ohne Markdown, ohne Aufzählungszeichen. \
+        Antworte in der Sprache der Frage.
+        """
+
+    var provider: AIProvider { AISettings.shared.provider }
+
     var availabilityText: String? {
+        if provider != .apple {
+            if !AISettings.shared.hasConsent(for: provider) {
+                return "Für \(provider.title) fehlt deine Zustimmung (Mehr → Einstellungen)."
+            }
+            return AISettings.shared.key(for: provider).isEmpty
+                ? "Für \(provider.title) fehlt der API-Key (Mehr → Einstellungen)." : nil
+        }
         switch SystemLanguageModel.default.availability {
         case .available: return nil
         case .unavailable(.appleIntelligenceNotEnabled): return "Apple Intelligence in den Einstellungen einschalten."
@@ -111,17 +126,12 @@ final class AssistantModel {
         busy = true
         answer = ""
         errorText = nil
-        let session = session ?? LanguageModelSession(instructions: """
-            Du bist ein hilfreicher Assistent. Deine Antworten erscheinen in einer Datenbrille. \
-            Antworte kurz und klar in höchstens drei Sätzen, ohne Markdown, ohne Aufzählungszeichen. \
-            Antworte in der Sprache der Frage.
-            """)
-        self.session = session
+        let stream = responseStream(for: prompt)
         answerTask = Task {
             defer { busy = false }
             do {
-                for try await snapshot in session.streamResponse(to: prompt) {
-                    answer = snapshot.content
+                for try await text in stream {
+                    answer = text
                 }
                 exchanges.append((prompt, answer))
                 busy = false
@@ -135,6 +145,32 @@ final class AssistantModel {
                 busy = false
                 listenAgain()
             }
+        }
+    }
+
+    /// Antwort als Stream des bisherigen Gesamttexts, vom eingestellten Anbieter.
+    private func responseStream(for prompt: String) -> AsyncThrowingStream<String, Error> {
+        let settings = AISettings.shared
+        if provider != .apple {
+            return CloudChat.stream(provider: provider, key: settings.key(for: provider),
+                                    model: settings.model(for: provider), system: Self.instructions,
+                                    history: exchanges.map { CloudChat.Turn(question: $0.question, answer: $0.answer) },
+                                    prompt: prompt)
+        }
+        let session = session ?? LanguageModelSession(instructions: Self.instructions)
+        self.session = session
+        return AsyncThrowingStream { continuation in
+            let task = Task {
+                do {
+                    for try await snapshot in session.streamResponse(to: prompt) {
+                        continuation.yield(snapshot.content)
+                    }
+                    continuation.finish()
+                } catch {
+                    continuation.finish(throwing: error)
+                }
+            }
+            continuation.onTermination = { _ in task.cancel() }
         }
     }
 
@@ -171,13 +207,20 @@ struct AssistantControls: View {
             }
             Toggle("Freihändig (hört automatisch zu)", isOn: $model.handsFree)
             Toggle("Antworten vorlesen", isOn: $model.speakAnswers)
+            NavigationLink {
+                SettingsView()
+            } label: {
+                LabeledContent("KI", value: model.provider.title)
+            }
             Button("Neues Gespräch", role: .destructive) { model.newConversation() }
                 .disabled(model.exchanges.isEmpty && model.answer.isEmpty)
         } footer: {
             if let error = model.errorText ?? model.availabilityText {
                 Text(error).foregroundStyle(.red)
             } else {
-                Text("Freihändig hört der Assistent zu, sobald er angezeigt wird, und nach jeder Antwort erneut. „Neues Gespräch“ sagen setzt zurück. Läuft komplett auf dem iPhone, ohne Cloud.")
+                Text("Freihändig hört der Assistent zu, sobald er angezeigt wird, und nach jeder Antwort erneut. „Neues Gespräch“ sagen setzt zurück. "
+                     + (model.provider == .apple ? "Läuft komplett auf dem iPhone, ohne Cloud."
+                                                 : "Fragen gehen an \(model.provider.title)."))
             }
         }
         if !model.exchanges.isEmpty {

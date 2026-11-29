@@ -24,9 +24,18 @@ struct ContentView: View {
             }
             Tab("Mehr", systemImage: "ellipsis.circle", value: TabID.more) {
                 NavigationStack(path: $morePath) {
-                    List(HubMode.more) { mode in
-                        NavigationLink(value: mode) {
-                            Label(mode.title, systemImage: mode.symbol)
+                    List {
+                        ForEach(HubMode.more) { mode in
+                            NavigationLink(value: mode) {
+                                Label(mode.title, systemImage: mode.symbol)
+                            }
+                        }
+                        Section {
+                            NavigationLink {
+                                SettingsView()
+                            } label: {
+                                Label("Einstellungen", systemImage: "gearshape")
+                            }
                         }
                     }
                     .navigationTitle("Mehr")
