@@ -203,7 +203,7 @@ class Video:
         gl = glasses(720, glow=0.6 + 0.4 * math.sin((t - 21.25) * 2.5) ** 2,
                      lens_text="Untertitel, Prompter, Navi, 3D-Video")
         fr.alpha_composite(faded(gl, a), (CX - gl.width // 2, y + 70))
-        text_block(d, "Für iOS 26. Getestet mit der Rokid Max 2, andere USB-C-Brillen sollten auch gehen.",
+        text_block(d, "Für iOS 27. Getestet mit der Rokid Max 2, andere USB-C-Brillen sollten auch gehen.",
                    y + 470, 42, a, color=GRAY, weight="Medium", max_w=780)
         text_block(d, "Keine offizielle App von Rokid.", 1500, 32, a, color=GRAY, weight="Regular")
 

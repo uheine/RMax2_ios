@@ -48,7 +48,7 @@ targets:
       - target: RokidHubWatch
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.uheine.RokidHub
+        PRODUCT_BUNDLE_IDENTIFIER: com.uheine.RMax2Hub
         GENERATE_INFOPLIST_FILE: NO
         IPHONEOS_DEPLOYMENT_TARGET: "27.0"
       configs:
@@ -65,10 +65,10 @@ targets:
         CFBundleDisplayName: RMax2Hub
         WKApplication: true
         ITSAppUsesNonExemptEncryption: false
-        WKCompanionAppBundleIdentifier: com.uheine.RokidHub
+        WKCompanionAppBundleIdentifier: com.uheine.RMax2Hub
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.uheine.RokidHub.watchkitapp
+        PRODUCT_BUNDLE_IDENTIFIER: com.uheine.RMax2Hub.watchkitapp
         GENERATE_INFOPLIST_FILE: NO
         TARGETED_DEVICE_FAMILY: "4"
         WATCHOS_DEPLOYMENT_TARGET: "26.0"

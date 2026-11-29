@@ -51,7 +51,7 @@ DATENSCHUTZ
 Kein Konto, kein Tracking, keine Werbung. Spracherkennung und Übersetzung arbeiten auf dem Gerät, der Assistent ebenfalls, solange Apple Intelligence eingestellt ist. Wählst du Claude oder ChatGPT, gehen deine Fragen samt Gesprächsverlauf an Anthropic bzw. OpenAI, abgerechnet über deinen eigenen Key. Der Key bleibt im Schlüsselbund des iPhones. Fürs Wetter geht nur der auf etwa einen Kilometer gerundete Standort an Open-Meteo.
 
 VORAUSSETZUNGEN
-iOS 26 und eine XR-Brille mit USB-C-Videoeingang. Der Assistent braucht ein iPhone mit Apple Intelligence oder einen eigenen API-Key von Anthropic oder OpenAI.
+iOS 27 und eine XR-Brille mit USB-C-Videoeingang. Der Assistent braucht ein iPhone mit Apple Intelligence oder einen eigenen API-Key von Anthropic oder OpenAI.
 
 Rokid und Rokid Max sind Marken ihrer jeweiligen Inhaber. RMax2Hub ist keine offizielle App von Rokid.
 
