@@ -19,7 +19,7 @@ iPhone-App für XR-Brillen wie die Rokid Max 2. Du steckst die Brille per USB-C 
 Die App gibt es als Beta über TestFlight:
 
 1. Auf dem iPhone die App [TestFlight](https://apps.apple.com/app/testflight/id899247664) aus dem App Store laden.
-2. Den Einladungslink öffnen: [FEHLT: TestFlight-Link]
+2. Den Einladungslink öffnen. Er steht hier, sobald die öffentliche Beta freigegeben ist.
 3. In TestFlight auf „Installieren“ tippen. Die Watch-App kommt automatisch mit, wenn eine Apple Watch gekoppelt ist.
 
 Ein Beta-Build läuft 90 Tage. Neue Builds zeigt TestFlight von selbst an.
