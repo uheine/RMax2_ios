@@ -2,3 +2,6 @@
 *.xcodeproj/project.xcworkspace/xcuserdata/
 build/
 .DS_Store
+promo/tiktok/out/
+promo/tiktok/.venv/
+__pycache__/
