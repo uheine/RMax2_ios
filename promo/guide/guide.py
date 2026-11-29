@@ -40,7 +40,7 @@ CHAPTERS = {
            "Mac-Spiele als 3D-Bild für die Brille."),
 }
 OUTRO = [
-    ("hub", "RMax2Hub", "Beta über TestFlight, Link folgt"),
+    ("hub", "RMax2Hub", "github.com/uheine/rokid_ios"),
     ("mumo", "MuMoViewer", "github.com/uheine/rokid-mumoviewer"),
     ("3d", "RMax2 3D", "github.com/uheine/RMax2-3D"),
 ]

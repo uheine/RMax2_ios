@@ -1,4 +1,4 @@
 1 von 3. RMax2Hub. iPhone. Untertitel, Teleprompter, Assistent und Navigation in der Brille.
 2 von 3. MuMoViewer. Mac. Bis zu zwei Mac-Monitore, die im Raum stehen bleiben.
 3 von 3. RMax2 3D. Mac. Mac-Spiele als 3D-Bild für die Brille.
-So bekommst du die Apps. RMax2Hub: Beta über TestFlight, Link folgt. MuMoViewer: github.com/uheine/rokid-mumoviewer. RMax2 3D: github.com/uheine/RMax2-3D. Keine offiziellen Apps von Rokid.
+So bekommst du die Apps. RMax2Hub: github.com/uheine/rokid_ios. MuMoViewer: github.com/uheine/rokid-mumoviewer. RMax2 3D: github.com/uheine/RMax2-3D. Keine offiziellen Apps von Rokid.
