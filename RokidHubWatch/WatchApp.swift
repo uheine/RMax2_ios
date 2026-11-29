@@ -113,7 +113,7 @@ struct WatchRemote: View {
                     Label(model.currentMode?.title ?? "Modus", systemImage: model.currentMode?.symbol ?? "eyeglasses")
                 }
             }
-            .navigationTitle("3dMax GlassCast")
+            .navigationTitle("3DMX2 GlassCast")
             .onAppear { model.refresh() }
         }
     }
