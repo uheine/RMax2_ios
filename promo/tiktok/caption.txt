@@ -1,2 +1,2 @@
-Das iPhone steuert, die Brille zeigt: Live-Untertitel mit Übersetzung, ein Teleprompter, der mitliest, Assistent, Navigation und 3D-Videos direkt im Sichtfeld. RMax2Hub läuft ab iOS 27, getestet mit der Rokid Max 2. Spracherkennung und Übersetzung bleiben auf dem iPhone, für den Assistenten wählst du Apple Intelligence, Claude oder ChatGPT. Keine offizielle App von Rokid.
-#rokidmax2 #xrbrille #arbrille #iphone #untertitel #teleprompter #ios26
+Das iPhone steuert, die Brille zeigt: Live-Untertitel mit Übersetzung, ein Teleprompter, der mitliest, Assistent, Navigation und 3D-Videos direkt im Sichtfeld. RMax2Hub läuft ab iOS 27, getestet mit der Rokid Max 2. Spracherkennung und Übersetzung bleiben auf dem iPhone, für den Assistenten wählst du Apple Intelligence, Claude oder ChatGPT. Die Beta gibt es über TestFlight, der Einladungslink folgt. Keine offizielle App von Rokid.
+#rokidmax2 #xrbrille #arbrille #iphone #untertitel #teleprompter #ios27

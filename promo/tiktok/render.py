@@ -203,9 +203,18 @@ class Video:
         gl = glasses(720, glow=0.6 + 0.4 * math.sin((t - 21.25) * 2.5) ** 2,
                      lens_text="Untertitel, Prompter, Navi, 3D-Video")
         fr.alpha_composite(faded(gl, a), (CX - gl.width // 2, y + 70))
-        text_block(d, "Für iOS 27. Getestet mit der Rokid Max 2, andere USB-C-Brillen sollten auch gehen.",
-                   y + 470, 42, a, color=GRAY, weight="Medium", max_w=780)
-        text_block(d, "Keine offizielle App von Rokid.", 1500, 32, a, color=GRAY, weight="Regular")
+        y = text_block(d, "Für iOS 27. Getestet mit der Rokid Max 2, andere USB-C-Brillen sollten auch gehen.",
+                       y + 450, 40, a, color=GRAY, weight="Medium", max_w=780)
+        # Hinweis auf die Beta: Der Einladungslink wird nachgereicht.
+        fp = font(50, "Bold")
+        label = "Beta über TestFlight"
+        w = fp.getlength(label)
+        py = y + 30
+        d.rounded_rectangle([CX - w / 2 - 40, py, CX + w / 2 + 40, py + 100], 50,
+                            fill=(255, 255, 255, int(235 * a)))
+        d.text((CX - w / 2, py + 22), label, font=fp, fill=(20, 20, 40, int(255 * a)))
+        text_block(d, "Einladungslink folgt", py + 125, 40, a, color=CYAN, weight="Semibold")
+        text_block(d, "Keine offizielle App von Rokid.", 1510, 32, a, color=GRAY, weight="Regular")
 
     def frame(self, t):
         fr = self.bg.convert("RGBA")
