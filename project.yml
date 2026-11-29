@@ -50,6 +50,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.uheine.RokidHub
         GENERATE_INFOPLIST_FILE: NO
+        IPHONEOS_DEPLOYMENT_TARGET: "27.0"
       configs:
         Release:
           SWIFT_ACTIVE_COMPILATION_CONDITIONS: APPSTORE
