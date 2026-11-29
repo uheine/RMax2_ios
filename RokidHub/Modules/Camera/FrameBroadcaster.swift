@@ -83,7 +83,7 @@ final class FrameBroadcaster: NSObject, AVCaptureVideoDataOutputSampleBufferDele
 private final class MovieRecorder: @unchecked Sendable {
     private let url: URL
     private var writer: AVAssetWriter?
-    private var input: AVAssetWriterInput?
+    private var receiver: AVAssetWriterInput.SampleBufferReceiver?
     private let lock = NSLock()
 
     init(url: URL) {
@@ -94,8 +94,9 @@ private final class MovieRecorder: @unchecked Sendable {
     func append(_ sampleBuffer: CMSampleBuffer) {
         lock.withLock {
             if writer == nil { setUp(with: sampleBuffer) }
-            guard let writer, let input, writer.status == .writing, input.isReadyForMoreMediaData else { return }
-            input.append(sampleBuffer)
+            guard let writer, let receiver, writer.status == .writing else { return }
+            // Echtzeit: Ist der Encoder gerade nicht bereit, wird das Bild verworfen statt gewartet.
+            _ = try? receiver.appendImmediately(CMReadySampleBuffer(unsafeBuffer: sampleBuffer))
         }
     }
 
@@ -108,19 +109,18 @@ private final class MovieRecorder: @unchecked Sendable {
             AVVideoWidthKey: size.width,
             AVVideoHeightKey: size.height,
         ])
-        input.expectsMediaDataInRealTime = true
         guard writer.canAdd(input) else { return }
-        writer.add(input)
-        writer.startWriting()
+        let receiver = writer.inputReceiver(for: input)
+        guard (try? writer.start()) != nil else { return }
         writer.startSession(atSourceTime: sampleBuffer.presentationTimeStamp)
         self.writer = writer
-        self.input = input
+        self.receiver = receiver
     }
 
     func finish() async -> URL? {
-        let (writer, input) = lock.withLock { (self.writer, self.input) }
+        let (writer, receiver) = lock.withLock { (self.writer, self.receiver) }
         guard let writer, writer.status == .writing else { return nil }
-        input?.markAsFinished()
+        receiver?.finish()
         await writer.finishWriting()
         return writer.status == .completed ? url : nil
     }

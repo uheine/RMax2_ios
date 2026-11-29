@@ -78,7 +78,7 @@ final class Speaker {
             schedule(Self.wakeUpNoise(format: floatBuffer.format, seconds: 0.6), generation: current)
         }
         schedule(floatBuffer, generation: current)
-        if !player.isPlaying { player.play() }
+        if !player.isPlaying { try? player.playAudio() }
     }
 
     private func schedule(_ buffer: AVAudioPCMBuffer, generation current: Int) {
@@ -105,7 +105,12 @@ final class Speaker {
         if connectedFormat != format {
             engine.stop()
             engine.disconnectNodeOutput(player)
-            engine.connect(player, to: engine.mainMixerNode, format: format)
+            do {
+                try engine.connectNode(player, to: engine.mainMixerNode, format: format)
+            } catch {
+                connectedFormat = nil
+                return false
+            }
             connectedFormat = format
         }
         if !engine.isRunning {

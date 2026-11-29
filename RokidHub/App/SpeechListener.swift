@@ -56,7 +56,9 @@ final class SpeechListener {
                 return "Kein Mikrofon verfügbar."
             }
             let box = box
-            input.installTap(onBus: 0, bufferSize: 1024, format: format) { buffer, _ in
+            // Die werfende Variante hat noch keine eigene Swift-Hülle. Weil der Fehler-Parameter nicht
+            // am Ende steht, importiert Swift ihn als Platzhalter `error: ()`; geworfen wird trotzdem.
+            try input.__installTap(onBus: 0, bufferSize: 1024, format: format, error: ()) { buffer, _ in
                 box.append(buffer)
             }
             engine.prepare()
