@@ -8,6 +8,8 @@ settings:
   base:
     SWIFT_VERSION: "5.0"
     IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
     CODE_SIGN_STYLE: Automatic
     DEVELOPMENT_TEAM: RA75678CL9
     TARGETED_DEVICE_FAMILY: "1"
@@ -23,6 +25,8 @@ targets:
       path: RokidHub/Info.plist
       properties:
         CFBundleDisplayName: RMax2Hub
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         UILaunchScreen: {}
         ITSAppUsesNonExemptEncryption: false
         LSApplicationCategoryType: public.app-category.productivity
@@ -63,6 +67,8 @@ targets:
       path: RokidHubWatch/Info.plist
       properties:
         CFBundleDisplayName: RMax2Hub
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         WKApplication: true
         ITSAppUsesNonExemptEncryption: false
         WKCompanionAppBundleIdentifier: com.uheine.RMax2Hub
