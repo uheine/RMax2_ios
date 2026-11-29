@@ -1,7 +1,7 @@
 # App-Store-Texte (Deutsch)
 
 ## Name (max. 30 Zeichen)
-3DMX2 GlassCast
+RMax2Hub
 
 ## Untertitel (max. 30 Zeichen)
 Dein iPhone in der XR-Brille
@@ -10,7 +10,7 @@ Dein iPhone in der XR-Brille
 Untertitel, Teleprompter, Navigation und 3D-Videos direkt im Sichtfeld. Das iPhone bleibt Fernbedienung, die Brille zeigt den Inhalt.
 
 ## Beschreibung (max. 4000 Zeichen)
-3DMX2 GlassCast macht aus deiner XR-Brille einen eigenen Bildschirm. Du steckst die Brille per USB-C ans iPhone. Die Brille spiegelt dann nicht das Handy, sie zeigt die Funktion, die du gerade brauchst. Auf dem iPhone steuerst du, in der Brille liest du.
+RMax2Hub macht aus deiner XR-Brille einen eigenen Bildschirm. Du steckst die Brille per USB-C ans iPhone. Die Brille spiegelt dann nicht das Handy, sie zeigt die Funktion, die du gerade brauchst. Auf dem iPhone steuerst du, in der Brille liest du.
 
 Getestet ist die App mit der Rokid Max 2. Andere Brillen, die über USB-C als externes Display arbeiten, sollten ebenfalls funktionieren.
 
@@ -42,7 +42,7 @@ BROWSER
 Webseiten in der Brille öffnen, scrollen und zoomen, gesteuert vom iPhone.
 
 APPLE WATCH UND KURZBEFEHLE
-Die Watch-App zeigt den aktiven Modus und ist zugleich Fernbedienung. Viele Funktionen startest du auch per Siri oder Kurzbefehl, etwa „Frag 3DMX2 GlassCast“.
+Die Watch-App zeigt den aktiven Modus und ist zugleich Fernbedienung. Viele Funktionen startest du auch per Siri oder Kurzbefehl, etwa „Frag RMax2Hub“.
 
 3D-MODUS
 Für Brillen im 3D-Modus gibt die App jedes Bild doppelt nebeneinander aus.
@@ -53,7 +53,7 @@ Kein Konto, kein Tracking, keine Werbung. Sprache, Übersetzung und Assistent ar
 VORAUSSETZUNGEN
 iOS 26 und eine XR-Brille mit USB-C-Videoeingang. Der Assistent braucht ein iPhone mit Apple Intelligence.
 
-Rokid und Rokid Max sind Marken ihrer jeweiligen Inhaber. 3DMX2 GlassCast ist keine offizielle App von Rokid.
+Rokid und Rokid Max sind Marken ihrer jeweiligen Inhaber. RMax2Hub ist keine offizielle App von Rokid.
 
 ## Schlüsselwörter (max. 100 Zeichen)
 XR,AR,Brille,Untertitel,Übersetzer,Teleprompter,Spatial,SBS,3D,Video,Navigation,Lupe,Display

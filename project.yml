@@ -22,7 +22,7 @@ targets:
     info:
       path: RokidHub/Info.plist
       properties:
-        CFBundleDisplayName: 3DMX2 GlassCast
+        CFBundleDisplayName: RMax2Hub
         UILaunchScreen: {}
         ITSAppUsesNonExemptEncryption: false
         LSApplicationCategoryType: public.app-category.productivity
@@ -31,10 +31,10 @@ targets:
           - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
-        NSMicrophoneUsageDescription: "Für Live-Untertitel hört 3DMX2 GlassCast über das Mikrofon mit."
+        NSMicrophoneUsageDescription: "Für Live-Untertitel hört RMax2Hub über das Mikrofon mit."
         NSSpeechRecognitionUsageDescription: "Gesprochenes wird auf dem Gerät in Text umgewandelt und in der Brille angezeigt."
         NSCameraUsageDescription: "Das Kamerabild wird live in der Brille angezeigt."
-        NSLocationWhenInUseUsageDescription: "Für Abbiegehinweise, Kompass und Wetter in der Brille braucht 3DMX2 GlassCast deinen Standort."
+        NSLocationWhenInUseUsageDescription: "Für Abbiegehinweise, Kompass und Wetter in der Brille braucht RMax2Hub deinen Standort."
         NSPhotoLibraryAddUsageDescription: "Fotos und Videos aus dem Kamera-Modus werden in deiner Mediathek gesichert."
         NSCalendarsFullAccessUsageDescription: "Die Info-Anzeige der Brille zeigt deinen nächsten Termin."
         NSAppleMusicUsageDescription: "Die Info-Anzeige der Brille zeigt den gerade laufenden Titel."
@@ -61,7 +61,7 @@ targets:
     info:
       path: RokidHubWatch/Info.plist
       properties:
-        CFBundleDisplayName: 3DMX2 GlassCast
+        CFBundleDisplayName: RMax2Hub
         WKApplication: true
         ITSAppUsesNonExemptEncryption: false
         WKCompanionAppBundleIdentifier: com.uheine.RokidHub

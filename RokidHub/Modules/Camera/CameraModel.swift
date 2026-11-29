@@ -64,7 +64,7 @@ final class CameraModel {
     func start() {
         Task {
             guard await AVCaptureDevice.requestAccess(for: .video) else {
-                errorText = "Kamerazugriff nicht erlaubt (Einstellungen → 3DMX2 GlassCast)."
+                errorText = "Kamerazugriff nicht erlaubt (Einstellungen → RMax2Hub)."
                 return
             }
             configure()
@@ -232,7 +232,7 @@ final class CameraModel {
 
     private func saveToPhotos(message: String, _ change: @escaping @Sendable () -> Void) async {
         guard await PHPhotoLibrary.requestAuthorization(for: .addOnly) == .authorized else {
-            savedMessage = "Kein Zugriff auf Fotos (Einstellungen → 3DMX2 GlassCast)."
+            savedMessage = "Kein Zugriff auf Fotos (Einstellungen → RMax2Hub)."
             return
         }
         do {
