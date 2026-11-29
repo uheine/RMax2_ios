@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Rokid GlassCast</string>
+	<string>3dMax GlassCast</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -31,9 +31,9 @@
 	<key>NSCameraUsageDescription</key>
 	<string>Das Kamerabild wird live in der Brille angezeigt.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Für Abbiegehinweise, Kompass und Wetter in der Brille braucht Rokid GlassCast deinen Standort.</string>
+	<string>Für Abbiegehinweise, Kompass und Wetter in der Brille braucht 3dMax GlassCast deinen Standort.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Für Live-Untertitel hört Rokid GlassCast über das Mikrofon mit.</string>
+	<string>Für Live-Untertitel hört 3dMax GlassCast über das Mikrofon mit.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Fotos und Videos aus dem Kamera-Modus werden in deiner Mediathek gesichert.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
