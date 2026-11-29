@@ -18,10 +18,17 @@ final class VolumeButtons {
 
     private init() {}
 
+    /// Im App-Store-Build aus: Richtlinie 2.5.9 verbietet, die Lautstärketasten umzuwidmen.
+    #if APPSTORE
+    static let isAvailable = false
+    #else
+    static let isAvailable = true
+    #endif
+
     var active: Bool { observation != nil }
 
     func start() {
-        guard observation == nil else { return }
+        guard Self.isAvailable, observation == nil else { return }
         AudioSessionControl.activateForVolumeButtons()
         observation = AVAudioSession.sharedInstance().observe(\.outputVolume, options: [.old, .new]) { _, change in
             guard let old = change.oldValue, let new = change.newValue, old != new else { return }

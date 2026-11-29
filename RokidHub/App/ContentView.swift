@@ -51,7 +51,7 @@ struct ContentView: View {
         .background {
             ZStack {
                 GlassesRegistration()
-                if hub.volumeButtons { VolumeButtonsHost() }
+                if VolumeButtons.isAvailable && hub.volumeButtons { VolumeButtonsHost() }
             }
             .frame(width: 0, height: 0)
         }
@@ -105,11 +105,13 @@ private struct ModuleScreen<Controls: View>: View {
                             .listRowInsets(EdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8))
                     }
                     Toggle("3D-Modus der Brille (Side-by-Side)", isOn: $hub.sbsDuplicate)
-                    Toggle("Lautstärketasten steuern", isOn: $hub.volumeButtons)
+                    if VolumeButtons.isAvailable {
+                        Toggle("Lautstärketasten steuern", isOn: $hub.volumeButtons)
+                    }
                 } footer: {
                     if !hub.glassesConnected {
-                        Text("Rokid Max 2 per USB-C anstecken. Die Brille zeigt dann eigenen Inhalt, das iPhone bleibt Fernbedienung.")
-                    } else if hub.volumeButtons {
+                        Text("Brille (z. B. Rokid Max 2) per USB-C anstecken. Die Brille zeigt dann eigenen Inhalt, das iPhone bleibt Fernbedienung.")
+                    } else if VolumeButtons.isAvailable && hub.volumeButtons {
                         Text("Lauter/Leiser blättert im Prompter, Player, Browser und bei Schritten. Die Lautstärke bleibt dabei auf der Mitte.")
                     }
                 }

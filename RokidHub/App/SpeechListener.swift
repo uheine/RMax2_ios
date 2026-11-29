@@ -34,7 +34,7 @@ final class SpeechListener {
     func start(locale: String, handler: @escaping (Event) -> Void) async -> String? {
         guard !running else { return nil }
         guard await Self.authorize() else {
-            return "Mikrofon oder Spracherkennung nicht erlaubt (Einstellungen → RokidHub)."
+            return "Mikrofon oder Spracherkennung nicht erlaubt (Einstellungen → Rokid GlassCast)."
         }
         guard let recognizer = SFSpeechRecognizer(locale: Locale(identifier: locale)), recognizer.isAvailable else {
             return "Spracherkennung für \(locale) nicht verfügbar."

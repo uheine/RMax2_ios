@@ -64,7 +64,7 @@ final class CameraModel {
     func start() {
         Task {
             guard await AVCaptureDevice.requestAccess(for: .video) else {
-                errorText = "Kamerazugriff nicht erlaubt (Einstellungen → RokidHub)."
+                errorText = "Kamerazugriff nicht erlaubt (Einstellungen → Rokid GlassCast)."
                 return
             }
             configure()
@@ -223,7 +223,7 @@ final class CameraModel {
                 PHAssetChangeRequest.creationRequestForAssetFromVideo(atFileURL: url)
             }
         } else {
-            let url = FileManager.default.temporaryDirectory.appendingPathComponent("RokidHub-\(UUID().uuidString).mov")
+            let url = FileManager.default.temporaryDirectory.appendingPathComponent("GlassCast-\(UUID().uuidString).mov")
             frames.startRecording(to: url)
             recording = true
             savedMessage = nil
@@ -232,7 +232,7 @@ final class CameraModel {
 
     private func saveToPhotos(message: String, _ change: @escaping @Sendable () -> Void) async {
         guard await PHPhotoLibrary.requestAuthorization(for: .addOnly) == .authorized else {
-            savedMessage = "Kein Zugriff auf Fotos (Einstellungen → RokidHub)."
+            savedMessage = "Kein Zugriff auf Fotos (Einstellungen → Rokid GlassCast)."
             return
         }
         do {

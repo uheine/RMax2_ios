@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>RokidHub</string>
+	<string>Rokid GlassCast</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -20,16 +20,20 @@
 	<string>1.0</string>
 	<key>CFBundleVersion</key>
 	<string>1</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.productivity</string>
 	<key>NSAppleMusicUsageDescription</key>
 	<string>Die Info-Anzeige der Brille zeigt den gerade laufenden Titel.</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>Die Info-Anzeige der Brille zeigt deinen nächsten Termin.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Das Kamerabild wird live in der Rokid-Brille angezeigt.</string>
+	<string>Das Kamerabild wird live in der Brille angezeigt.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Für Abbiegehinweise, Kompass und Wetter in der Brille braucht RokidHub deinen Standort.</string>
+	<string>Für Abbiegehinweise, Kompass und Wetter in der Brille braucht Rokid GlassCast deinen Standort.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Für Live-Untertitel hört RokidHub über das Mikrofon mit.</string>
+	<string>Für Live-Untertitel hört Rokid GlassCast über das Mikrofon mit.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Fotos und Videos aus dem Kamera-Modus werden in deiner Mediathek gesichert.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>

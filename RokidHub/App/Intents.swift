@@ -22,7 +22,7 @@ extension HubMode: AppEnum {
 
 struct OpenModeIntent: AppIntent {
     static let title: LocalizedStringResource = "Funktion öffnen"
-    static let description = IntentDescription("Zeigt die gewählte Funktion in der Rokid-Brille.")
+    static let description = IntentDescription("Zeigt die gewählte Funktion in der Brille.")
     static let openAppWhenRun = true
 
     @Parameter(title: "Funktion") var mode: HubMode

@@ -113,7 +113,7 @@ struct WatchRemote: View {
                     Label(model.currentMode?.title ?? "Modus", systemImage: model.currentMode?.symbol ?? "eyeglasses")
                 }
             }
-            .navigationTitle("RokidHub")
+            .navigationTitle("Rokid GlassCast")
             .onAppear { model.refresh() }
         }
     }

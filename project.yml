@@ -22,17 +22,19 @@ targets:
     info:
       path: RokidHub/Info.plist
       properties:
-        CFBundleDisplayName: RokidHub
+        CFBundleDisplayName: Rokid GlassCast
         UILaunchScreen: {}
+        ITSAppUsesNonExemptEncryption: false
+        LSApplicationCategoryType: public.app-category.productivity
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
           - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
-        NSMicrophoneUsageDescription: "Für Live-Untertitel hört RokidHub über das Mikrofon mit."
+        NSMicrophoneUsageDescription: "Für Live-Untertitel hört Rokid GlassCast über das Mikrofon mit."
         NSSpeechRecognitionUsageDescription: "Gesprochenes wird auf dem Gerät in Text umgewandelt und in der Brille angezeigt."
-        NSCameraUsageDescription: "Das Kamerabild wird live in der Rokid-Brille angezeigt."
-        NSLocationWhenInUseUsageDescription: "Für Abbiegehinweise, Kompass und Wetter in der Brille braucht RokidHub deinen Standort."
+        NSCameraUsageDescription: "Das Kamerabild wird live in der Brille angezeigt."
+        NSLocationWhenInUseUsageDescription: "Für Abbiegehinweise, Kompass und Wetter in der Brille braucht Rokid GlassCast deinen Standort."
         NSPhotoLibraryAddUsageDescription: "Fotos und Videos aus dem Kamera-Modus werden in deiner Mediathek gesichert."
         NSCalendarsFullAccessUsageDescription: "Die Info-Anzeige der Brille zeigt deinen nächsten Termin."
         NSAppleMusicUsageDescription: "Die Info-Anzeige der Brille zeigt den gerade laufenden Titel."
@@ -48,6 +50,9 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.uheine.RokidHub
         GENERATE_INFOPLIST_FILE: NO
+      configs:
+        Release:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: APPSTORE
   RokidHubWatch:
     type: application
     platform: watchOS
@@ -56,8 +61,9 @@ targets:
     info:
       path: RokidHubWatch/Info.plist
       properties:
-        CFBundleDisplayName: RokidHub
+        CFBundleDisplayName: Rokid GlassCast
         WKApplication: true
+        ITSAppUsesNonExemptEncryption: false
         WKCompanionAppBundleIdentifier: com.uheine.RokidHub
     settings:
       base:
