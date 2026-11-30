@@ -5,3 +5,5 @@ build/
 promo/tiktok/out/
 promo/tiktok/.venv/
 __pycache__/
+.claude/
+CLAUDE.md

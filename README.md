@@ -41,4 +41,10 @@ xcodegen generate
 open RokidHub.xcodeproj
 ```
 
+In `project.yml` steht mein Apple-Team. Für einen eigenen Build dort das eigene Team eintragen.
+
+## Lizenz
+
+MIT, siehe [LICENSE](LICENSE).
+
 Rokid und Rokid Max sind Marken ihrer jeweiligen Inhaber. RMax2Hub ist keine offizielle App von Rokid.
